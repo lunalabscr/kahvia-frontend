@@ -46,20 +46,22 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative min-h-[calc(100vh-4rem)] pt-24 pb-12 flex items-center justify-center overflow-hidden bg-[#f6e7d2] md:bg-[#f6e7d2]"
+      className="relative min-h-[calc(100vh-4rem)] pt-24 pb-12 flex items-center justify-center overflow-hidden bg-[#791216]"
     >
-      {/* Mobile Background Image with Overlay */}
-      <div className="absolute inset-0 z-0 block md:hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
         <Image
           src={heroBg}
-          alt="Coffee Cherry Background"
+          alt=""
+          aria-hidden
           fill
           className="object-cover"
           priority
           sizes="100vw"
           quality={80}
         />
-        <div className="absolute inset-0 bg-black/60"></div>
+        {/* Flat scrim on mobile; on desktop it fades right so the photos keep depth */}
+        <div className="absolute inset-0 bg-black/60 md:bg-transparent md:bg-linear-to-r md:from-black/80 md:via-black/60 md:to-black/25"></div>
       </div>
 
       {/* Content */}
@@ -73,13 +75,13 @@ export default function Hero() {
         >
           <motion.h1
             variants={itemVariants}
-            className="font-titan text-5xl md:text-7xl font-extralight mb-6 tracking-tight text-[#f6e7d2] md:text-[#b82324]"
+            className="font-titan text-5xl md:text-7xl font-extralight mb-6 tracking-tight text-[#f6e7d2] drop-shadow-lg"
           >
             {t.home.hero.title}
           </motion.h1>
           <motion.p
             variants={itemVariants}
-            className="font-gotham text-xl md:text-2xl mb-8 text-[#f6e7d2] md:text-[#791216]"
+            className="font-gotham text-xl md:text-2xl mb-8 text-[#f6e7d2] md:max-w-lg"
           >
             {t.home.hero.subtitle}
           </motion.p>
@@ -101,9 +103,9 @@ export default function Hero() {
             <a
               href="#about"
               onClick={(e) => handleScrollTo(e, "about")}
-              className="group bg-transparent border-2 border-[#f6e7d2] md:border-[#b82324] text-[#f6e7d2] md:text-[#b82324] hover:bg-[#b82324] hover:text-[#f6e7d2] font-bold py-3 px-8 rounded-full transition-all duration-300 flex items-center justify-center gap-2 transform hover:scale-105"
+              className="group bg-transparent border-2 border-[#f6e7d2] text-[#f6e7d2] hover:bg-[#f6e7d2] hover:text-[#791216] font-bold py-3 px-8 rounded-full transition-all duration-300 flex items-center justify-center gap-2 transform hover:scale-105"
             >
-              {(t.home.hero as any).secondaryCta || "Our Story"}
+              {t.home.hero.secondaryCta}
             </a>
           </motion.div>
         </motion.div>
@@ -124,6 +126,7 @@ export default function Hero() {
               src={coffeeCherry}
               alt="Coffee Cherry"
               fill
+              sizes="(min-width: 1280px) 400px, 33vw"
               className="object-cover"
             />
           </motion.div>
@@ -136,6 +139,7 @@ export default function Hero() {
               src={dosTazasCata}
               alt="Coffee Tasting"
               fill
+              sizes="(min-width: 1280px) 385px, 30vw"
               className="object-cover"
             />
           </motion.div>

@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import logoNavbar from "@/assets/images/brand/LOGO-NAVBAR.svg";
-import logoNavbarRed from "@/assets/images/brand/LOGO-15.svg";
 import { useState, useRef, useEffect } from "react";
 import {
   Menu,
@@ -174,7 +173,7 @@ export default function Navbar() {
             >
               {/* Desktop Logo */}
               <Image
-                src={isSolid ? logoNavbar : logoNavbarRed}
+                src={logoNavbar}
                 alt="Dos Tazas Logo"
                 width={320}
                 height={120}
@@ -205,18 +204,14 @@ export default function Navbar() {
                   key={link.name}
                   href={getHref(link.href)}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                    isSolid ? "text-[#f6e7d2]" : "text-[#b82324]"
-                  }`}
+                  className={`hover:text-primary-600 px-3 py-2 rounded-md text-sm font-medium transition-colors duration-200 cursor-pointer text-[#f6e7d2]`}
                 >
                   {link.name}
                 </a>
               ))}
               <button
                 onClick={toggleLanguage}
-                className={`hover:text-primary-600 transition-colors duration-200 flex items-center gap-1 font-bold text-lg ${
-                  isSolid ? "text-[#f6e7d2]" : "text-[#b82324]"
-                }`}
+                className={`hover:text-primary-600 transition-colors duration-200 flex items-center gap-1 font-bold text-lg text-[#f6e7d2]`}
                 aria-label="Toggle language"
               >
                 <Globe size={20} />
@@ -224,16 +219,12 @@ export default function Navbar() {
               </button>
               <button
                 onClick={() => router.push(`/${language}/checkout`)}
-                className={`relative hover:text-primary-600 transition-colors duration-200 flex items-center ${
-                  isSolid ? "text-[#f6e7d2]" : "text-[#b82324]"
-                }`}
+                className={`relative hover:text-primary-600 transition-colors duration-200 flex items-center text-[#f6e7d2]`}
                 aria-label="Cart"
               >
                 <ShoppingBag size={20} />
                 {cartCount > 0 && (
-                  <span className={`absolute -top-2 -right-2 text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center ${
-                    isSolid ? "bg-[#f6e7d2] text-[#791216]" : "bg-[#b82324] text-[#f6e7d2]"
-                  }`}>
+                  <span className={`absolute -top-2 -right-2 text-[10px] font-bold rounded-full w-4 h-4 flex items-center justify-center bg-[#f6e7d2] text-[#791216]`}>
                     {cartCount}
                   </span>
                 )}
@@ -242,9 +233,7 @@ export default function Navbar() {
                 href="https://www.instagram.com/dostazascafe/"
                 target="_blank"
                 rel="noreferrer"
-                className={`hover:text-pink-600 transition-colors duration-200 ${
-                  isSolid ? "text-[#f6e7d2]" : "text-[#b82324]"
-                }`}
+                className={`hover:text-pink-600 transition-colors duration-200 text-[#f6e7d2]`}
                 aria-label="Instagram"
               >
                 <Instagram size={20} />
@@ -253,9 +242,7 @@ export default function Navbar() {
                 href="https://www.facebook.com/profile.php?id=61588219114974"
                 target="_blank"
                 rel="noreferrer"
-                className={`hover:text-blue-500 transition-colors duration-200 ${
-                  isSolid ? "text-[#f6e7d2]" : "text-[#b82324]"
-                }`}
+                className={`hover:text-blue-500 transition-colors duration-200 text-[#f6e7d2]`}
                 aria-label="Facebook"
               >
                 <Facebook size={20} />
