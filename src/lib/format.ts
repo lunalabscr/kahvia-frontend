@@ -1,0 +1,26 @@
+import type { Language } from "@/i18n/translations";
+
+const formatters: Partial<Record<Language, Intl.NumberFormat>> = {};
+
+/**
+ * Formats a price for the given language.
+ *
+ * Prices live on per-language Sanity documents: the English document carries the
+ * USD amount, the Spanish one carries the colones amount. So the language of the
+ * document the price came from is what picks the currency — never the UI language
+ * on its own.
+ */
+export function formatPrice(amount: number, language: Language): string {
+  let formatter = formatters[language];
+  if (!formatter) {
+    formatter = new Intl.NumberFormat(
+      language === "es" ? "es-CR" : "en-US",
+      {
+        style: "currency",
+        currency: language === "es" ? "CRC" : "USD",
+      },
+    );
+    formatters[language] = formatter;
+  }
+  return formatter.format(amount);
+}

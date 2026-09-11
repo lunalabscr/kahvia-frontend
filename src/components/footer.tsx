@@ -92,13 +92,12 @@ export default function Footer() {
                 </a>
               </li>
               <li>
-                <a
-                  href={`/${language}/#products`}
-                  onClick={(e) => handleNavClick(e, "#products")}
+                <Link
+                  href={`/${language}/market`}
                   className="hover:text-white transition-colors cursor-pointer"
                 >
-                  {t.nav.products}
-                </a>
+                  {t.nav.market}
+                </Link>
               </li>
               <li>
                 <a

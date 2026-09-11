@@ -11,8 +11,10 @@ type Props = {
 };
 
 async function getProduct(slug: string, lang: string) {
-  const productQuery = `*[_type == "product" && slug.current == $slug][0]`;
-  return client.fetch(productQuery, { slug });
+  // Filter by language: prices live on per-language documents, so picking the
+  // wrong one renders the wrong currency's number.
+  const productQuery = `*[_type == "product" && slug.current == $slug && language == $lang][0]`;
+  return client.fetch(productQuery, { slug, lang });
 }
 
 async function getRelatedProducts(productId: string, lang: string) {

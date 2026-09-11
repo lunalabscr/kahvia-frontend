@@ -3,6 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image";
+import { formatPrice } from "@/lib/format";
 import type { ProductCardProps } from "@/interfaces/product";
 import { ArrowRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
@@ -12,13 +13,7 @@ export default function ProductCard({ product }: ProductCardProps) {
   const hasPresentations = Array.isArray(product.presentations) && product.presentations.length > 0;
   const currentPrice = hasPresentations ? (product.presentations?.[0]?.price || 0) : (product.price || 0);
 
-  const formattedPrice = new Intl.NumberFormat(
-    language === "es" ? "es-CR" : "en-US",
-    {
-      style: "currency",
-      currency: language === "es" ? "CRC" : "USD",
-    },
-  ).format(currentPrice);
+  const formattedPrice = formatPrice(currentPrice, language);
 
   return (
     <Link
@@ -52,7 +47,10 @@ export default function ProductCard({ product }: ProductCardProps) {
         </h3>
 
         <div className="mt-auto pt-4 flex justify-between items-end border-t border-[#f6e7d2]/50">
-          <span className="text-[#f6e7d2] font-bold text-lg">
+          <span
+            className="text-[#f6e7d2] font-bold text-lg"
+            suppressHydrationWarning
+          >
             {formattedPrice}
           </span>
           <div className="flex items-center gap-1 text-sm font-medium text-[#f6e7d2] group-hover:text-primary-600 transition-colors">

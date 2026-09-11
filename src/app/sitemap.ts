@@ -3,6 +3,7 @@ import { client } from "@/sanity/client";
 
 const POSTS_QUERY = `*[_type == "post" && defined(slug.current)]{slug, language, publishedAt}`;
 const PRODUCTS_QUERY = `*[_type == "product" && defined(slug.current)]{slug, language}`;
+const EQUIPMENT_QUERY = `*[_type == "equipment" && defined(slug.current)]{slug, language}`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.cafedostazas.com";
@@ -22,6 +23,21 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1,
     },
   ];
+
+  // Section routes that were previously missing from the sitemap
+  const sectionRoutes = ["en", "es"].flatMap((lang) =>
+    [
+      { path: "market", priority: 0.9, frequency: "daily" as const },
+      { path: "producers", priority: 0.7, frequency: "weekly" as const },
+      { path: "locations", priority: 0.7, frequency: "weekly" as const },
+      { path: "blog", priority: 0.7, frequency: "daily" as const },
+    ].map((section) => ({
+      url: `${baseUrl}/${lang}/${section.path}`,
+      lastModified: new Date(),
+      changeFrequency: section.frequency,
+      priority: section.priority,
+    })),
+  );
 
   // Fetch posts
   const posts =
@@ -47,5 +63,23 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  return [...staticRoutes, ...postRoutes, ...productRoutes];
+  // Fetch equipment
+  const equipment =
+    await client.fetch<{ slug: { current: string }; language: string }[]>(
+      EQUIPMENT_QUERY,
+    );
+  const equipmentRoutes = equipment.map((item) => ({
+    url: `${baseUrl}/${item.language}/equipment/${item.slug.current}`,
+    lastModified: new Date(),
+    changeFrequency: "weekly" as const,
+    priority: 0.8,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...sectionRoutes,
+    ...postRoutes,
+    ...productRoutes,
+    ...equipmentRoutes,
+  ];
 }

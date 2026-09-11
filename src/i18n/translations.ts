@@ -6,6 +6,7 @@ export const translations = {
       home: "Home",
       about: "About",
       products: "Products",
+      market: "Market",
       blog: "Blog",
       contact: "Contact",
       locations: "Locations",
@@ -32,6 +33,7 @@ export const translations = {
         noProductsTitle: "We are roasting your next favorite coffee",
         noProductsSubtitle:
           "Check back soon for our new selection of freshly roasted products.",
+        viewAll: "View the whole market",
       },
       blog: {
         title: "Latest Stories",
@@ -134,8 +136,10 @@ export const translations = {
       checkoutWhatsApp: "Complete Order via WhatsApp",
       whatsappMessageTemplate:
         "Hello Dos Tazas! I'd like to place an order:\n\n{items}\n\nTotal: {total}",
-      whatsappItemTemplate:
-        "{quantity}x {name} ({amount}, {roast}, {grind}) - {price}",
+      whatsappItemTemplate: "{quantity}x {name} ({options}) - {price}",
+      whatsappItemTemplateNoOptions: "{quantity}x {name} - {price}",
+      currencySwitched:
+        "Your cart was cleared because you changed language and currency.",
     },
     locations: {
       title: "Our Locations",
@@ -152,12 +156,38 @@ export const translations = {
       emptyTitle: "No locations found",
       emptySubtitle: "We couldn't find any locations matching your search.",
     },
+    market: {
+      title: "Our Market",
+      subtitle:
+        "Coffee, grinders and scales \u2014 everything for your next cup.",
+      filters: {
+        all: "All",
+        coffee: "Coffee",
+        grinder: "Grinders",
+        scale: "Scales",
+      },
+      from: "From",
+      soldOut: "Sold out",
+      emptyTitle: "Nothing here yet",
+      emptySubtitle: "We couldn't find any products in this category.",
+    },
+    equipment: {
+      specs: "Specifications",
+      brand: "Brand",
+      category: "Category",
+      related: "More gear",
+      notFound: "Equipment not found",
+      backHome: "Go Home",
+      interestMessage:
+        "Hi! I was looking at the {productName} on your site and I'm really interested. Could you give me more details? \u2615",
+    },
   },
   es: {
     nav: {
       home: "Inicio",
       about: "Nosotros",
       products: "Productos",
+      market: "Tienda",
       blog: "Blog",
       contact: "Contacto",
       locations: "Ubicaciones",
@@ -184,6 +214,7 @@ export const translations = {
         noProductsTitle: "Estamos tostando tu próximo café favorito",
         noProductsSubtitle:
           "Vuelve pronto para ver nuestra nueva selección de productos recién tostados.",
+        viewAll: "Ver toda la tienda",
       },
       blog: {
         title: "Últimas Historias",
@@ -287,8 +318,10 @@ export const translations = {
       checkoutWhatsApp: "Completar Orden por WhatsApp",
       whatsappMessageTemplate:
         "¡Hola Dos Tazas! Me gustaría realizar un pedido:\n\n{items}\n\nTotal: {total}",
-      whatsappItemTemplate:
-        "{quantity}x {name} ({amount}, {roast}, {grind}) - {price}",
+      whatsappItemTemplate: "{quantity}x {name} ({options}) - {price}",
+      whatsappItemTemplateNoOptions: "{quantity}x {name} - {price}",
+      currencySwitched:
+        "Vaciamos tu carrito porque cambiaste de idioma y de moneda.",
     },
     locations: {
       title: "Nuestras Ubicaciones",
@@ -305,5 +338,31 @@ export const translations = {
       emptyTitle: "No se encontraron ubicaciones",
       emptySubtitle: "No pudimos encontrar ubicaciones que coincidan con tu búsqueda.",
     },
+    market: {
+      title: "Nuestra Tienda",
+      subtitle: "Café, molinos y balanzas: todo para tu próxima taza.",
+      filters: {
+        all: "Todos",
+        coffee: "Café",
+        grinder: "Molinos",
+        scale: "Balanzas",
+      },
+      from: "Desde",
+      soldOut: "Agotado",
+      emptyTitle: "Nada por aquí todavía",
+      emptySubtitle: "No encontramos productos en esta categoría.",
+    },
+    equipment: {
+      specs: "Especificaciones",
+      brand: "Marca",
+      category: "Categoría",
+      related: "Más equipo",
+      notFound: "Equipo no encontrado",
+      backHome: "Ir a Inicio",
+      interestMessage:
+        "¡Hola! Estaba viendo el {productName} en su página y me interesa mucho. ¿Podrían darme más información? \u2615",
+    },
   },
 };
+
+export type Translation = (typeof translations)["en"];

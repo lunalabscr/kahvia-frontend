@@ -9,6 +9,7 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Link from "next/link";
 import pictoProducts from "@/assets/images/brand/decoration-color/PINTOGRAMA-20.svg";
 import pictoNoProducts1 from "@/assets/images/brand/decoration-color/PINTOGRAMA-03.svg";
 import pictoNoProducts2 from "@/assets/images/brand/decoration-color/PINTOGRAMA-05.svg";
@@ -235,6 +236,15 @@ export default function Products() {
               </button>
             </div>
           )}
+        </div>
+
+        <div className="mt-12 text-center">
+          <Link
+            href={`/${language}/market`}
+            className="inline-block py-3 px-8 rounded-full font-bold text-[#f6e7d2] bg-[#b82324] hover:bg-[#791216] transition-colors shadow-md"
+          >
+            {t.home.products.viewAll}
+          </Link>
         </div>
       </div>
     </motion.section>

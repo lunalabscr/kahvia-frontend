@@ -1,98 +1,140 @@
 "use client";
 
-import React, { createContext, useContext, useEffect, useState } from "react";
+import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
-import type { Product } from "@/interfaces/product";
 import { Check, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import { useLanguage } from "@/context/LanguageContext";
+import type { Language } from "@/i18n/translations";
+import type { MarketCategory } from "@/interfaces/market";
+import { buildLineId, toGa4Item } from "@/lib/cart";
+import type { AddToCartInput } from "@/lib/cart";
+import { clearStoredCart, loadCart, saveCart } from "@/lib/cart-storage";
+
+export type CartLineType = "product" | "equipment";
+
+/** A selected option, stored as translation keys: `{ key: "roast", value: "medium" }`. */
+export interface CartOption {
+  key: string;
+  value: string;
+}
 
 export interface CartItem {
-  id: string; // Composite ID: product._id + amount + roast + grind
-  product: Product;
-  amount: string;
-  roast: string;
-  grind: string;
+  id: string;
+  type: CartLineType;
+  productId: string;
+  name: string;
+  slug: string;
+  image: unknown;
+  category: MarketCategory;
+  /** Empty for equipment, which has no variants. */
+  options: CartOption[];
   price: number;
   quantity: number;
+  /** The document language the price came from — this is what picks the currency. */
+  language: Language;
 }
 
 interface CartContextType {
   cartItems: CartItem[];
-  addItem: (product: Product, amount: string, roast: string, grind: string, quantity: number, price: number) => void;
+  addItem: (input: AddToCartInput) => void;
   removeItem: (id: string) => void;
   updateQuantity: (id: string, quantity: number) => void;
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
+  /** The language whose prices are in the cart — falls back to the UI language. */
+  cartLanguage: Language;
 }
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
 
 export function CartProvider({ children }: { children: ReactNode }) {
+  const { t, language } = useLanguage();
   const [cartItems, setCartItems] = useState<CartItem[]>([]);
   const [isMounted, setIsMounted] = useState(false);
-  
+
   // Toast State
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Load from localStorage on mount
+  // Load from localStorage on mount, migrating a pre-v2 cart if one is there
   useEffect(() => {
     setIsMounted(true);
-    const storedCart = localStorage.getItem("dos-tazas-cart");
-    if (storedCart) {
-      try {
-        setCartItems(JSON.parse(storedCart));
-      } catch (error) {
-        console.error("Failed to parse cart from localStorage", error);
-      }
-    }
+    setCartItems(loadCart(language));
+    // Intentionally runs once: `language` is only the fallback stamp for migration.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   // Save to localStorage whenever cartItems change
   useEffect(() => {
     if (isMounted) {
-      localStorage.setItem("dos-tazas-cart", JSON.stringify(cartItems));
+      saveCart(cartItems);
     }
   }, [cartItems, isMounted]);
 
+  useEffect(() => {
+    return () => {
+      if (toastTimer.current) clearTimeout(toastTimer.current);
+    };
+  }, []);
+
   const showToast = (message: string) => {
+    if (toastTimer.current) clearTimeout(toastTimer.current);
     setToastMessage(message);
-    setTimeout(() => {
+    toastTimer.current = setTimeout(() => {
       setToastMessage(null);
+      toastTimer.current = null;
     }, 3000); // hide after 3 seconds
   };
 
-  const addItem = (product: Product, amount: string, roast: string, grind: string, quantity: number = 1, price: number) => {
-    const compositeId = `${product._id}-${amount}-${roast}-${grind}`;
+  const addItem = (input: AddToCartInput) => {
+    const options = input.options ?? [];
+    const quantity = input.quantity ?? 1;
+    const id = buildLineId(input.type, input.productId, options);
+
+    const newItem: CartItem = {
+      id,
+      type: input.type,
+      productId: input.productId,
+      name: input.name,
+      slug: input.slug,
+      image: input.image ?? null,
+      category: input.category,
+      options,
+      price: input.price,
+      quantity,
+      language,
+    };
+
+    // Prices come from per-language documents, so a cart must not mix currencies.
+    const currencyWasReset =
+      cartItems.length > 0 && cartItems[0]!.language !== language;
 
     setCartItems((prevItems) => {
-      const existingItem = prevItems.find((item) => item.id === compositeId);
+      const items = currencyWasReset ? [] : prevItems;
+
+      const existingItem = items.find((item) => item.id === id);
       if (existingItem) {
-        return prevItems.map((item) =>
-          item.id === compositeId ? { ...item, quantity: item.quantity + quantity } : item
+        return items.map((item) =>
+          item.id === id
+            ? { ...item, quantity: item.quantity + quantity }
+            : item,
         );
       }
-      return [...prevItems, { id: compositeId, product, amount, roast, grind, quantity, price }];
+      return [...items, newItem];
     });
 
     // Handle GA4 event if gtag is available
     if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
       (window as any).gtag("event", "add_to_cart", {
-        currency: "USD", // General fallback, specific logic can be layered if needed
-        value: price * quantity,
-        items: [
-          {
-            item_id: product._id,
-            item_name: product.name,
-            price: price,
-            quantity: quantity,
-            item_variant: `${amount} | ${roast} | ${grind}`,
-          },
-        ],
+        currency: language === "es" ? "CRC" : "USD",
+        value: input.price * quantity,
+        items: [toGa4Item(newItem)],
       });
     }
 
-    showToast("Item added to cart");
+    showToast(currencyWasReset ? t.cart.currencySwitched : t.cart.itemAdded);
   };
 
   const removeItem = (id: string) => {
@@ -108,18 +150,28 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
   const clearCart = () => {
     setCartItems([]);
-    localStorage.removeItem("dos-tazas-cart");
+    clearStoredCart();
   };
 
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const cartTotal = cartItems.reduce((acc, item) => acc + item.price * item.quantity, 0);
+  const cartLanguage = cartItems[0]?.language ?? language;
 
   return (
     <CartContext.Provider
-      value={{ cartItems, addItem, removeItem, updateQuantity, clearCart, cartCount, cartTotal }}
+      value={{
+        cartItems,
+        addItem,
+        removeItem,
+        updateQuantity,
+        clearCart,
+        cartCount,
+        cartTotal,
+        cartLanguage,
+      }}
     >
       {children}
-      
+
       {/* Global Shopping Cart Toast Notification */}
       <AnimatePresence>
         {toastMessage && (

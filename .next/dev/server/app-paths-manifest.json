@@ -1,4 +1,8 @@
 {
+  "/[lang]/checkout/page": "app/[lang]/checkout/page.js",
+  "/[lang]/equipment/[slug]/page": "app/[lang]/equipment/[slug]/page.js",
+  "/[lang]/market/page": "app/[lang]/market/page.js",
   "/[lang]/page": "app/[lang]/page.js",
-  "/[lang]/product/[slug]/page": "app/[lang]/product/[slug]/page.js"
+  "/[lang]/product/[slug]/page": "app/[lang]/product/[slug]/page.js",
+  "/sitemap.xml/route": "app/sitemap.xml/route.js"
 }

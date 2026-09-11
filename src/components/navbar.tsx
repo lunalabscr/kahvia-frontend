@@ -8,6 +8,7 @@ import {
   X,
   Home,
   Coffee,
+  Store,
   Phone,
   Instagram,
   Facebook,
@@ -60,7 +61,7 @@ export default function Navbar() {
   const navLinks = [
     { name: t.nav.home, href: "#", icon: Home },
     { name: t.nav.about, href: "#about", icon: Info },
-    { name: t.nav.products, href: "#products", icon: Coffee },
+    { name: t.nav.market, href: "market", icon: Store },
     { name: t.nav.blog, href: "#blog", icon: FileText },
     { name: t.nav.contact, href: "#contact", icon: Phone },
     { name: t.nav.locations, href: "locations", icon: MapPin },
@@ -382,12 +383,12 @@ export default function Navbar() {
             <span className="text-xs mt-1">{t.nav.home}</span>
           </a>
           <a
-            href={getHref("#products")}
-            onClick={(e) => handleNavClick(e, "#products")}
+            href={getHref("market")}
+            onClick={(e) => handleNavClick(e, "market")}
             className="flex flex-col items-center justify-center w-full h-full text-[#f6e7d2] hover:text-primary-600 cursor-pointer"
           >
-            <Coffee size={24} />
-            <span className="text-xs mt-1">{t.nav.products}</span>
+            <Store size={24} />
+            <span className="text-xs mt-1">{t.nav.market}</span>
           </a>
           <a
             href={getHref("locations")}
