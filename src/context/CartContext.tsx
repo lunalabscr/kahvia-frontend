@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
+import Link from "next/link";
 import { Check, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
@@ -85,7 +86,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     toastTimer.current = setTimeout(() => {
       setToastMessage(null);
       toastTimer.current = null;
-    }, 3000); // hide after 3 seconds
+    }, 5000); // long enough to reach the cart link
   };
 
   const addItem = (input: AddToCartInput) => {
@@ -179,17 +180,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-6 right-6 z-100 bg-[#f6e7d2] border-2 border-[#b82324] text-[#791216] px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 font-gotham"
+            className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-auto md:right-6 z-100 bg-[#f6e7d2] border-2 border-[#b82324] text-[#791216] px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 font-gotham"
             role="alert"
             aria-live="polite"
           >
             <div className="bg-[#b82324] text-[#f6e7d2] rounded-full p-1 border border-[#f6e7d2]">
               <Check size={16} strokeWidth={3} />
             </div>
-            <span className="font-semibold text-sm">{toastMessage}</span>
+            <span className="font-semibold text-sm grow">{toastMessage}</span>
+            <Link
+              href={`/${language}/checkout`}
+              onClick={() => setToastMessage(null)}
+              className="shrink-0 bg-[#b82324] hover:bg-[#791216] text-[#f6e7d2] text-sm font-bold px-4 py-2 rounded-full transition-colors"
+            >
+              {t.cart.viewCart}
+            </Link>
             <button
               onClick={() => setToastMessage(null)}
-              className="ml-2 text-[#791216]/60 hover:text-[#791216] transition-colors"
+              className="text-[#791216]/60 hover:text-[#791216] transition-colors"
               aria-label="Close notification"
             >
               <X size={16} />

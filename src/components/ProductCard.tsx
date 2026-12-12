@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import pictoProduct from "@/assets/images/brand/decoration-color/PINTOGRAMA-20.svg";
 import { urlFor } from "@/sanity/image";
 import { formatPrice } from "@/lib/format";
 import type { ProductCardProps } from "@/interfaces/product";
@@ -21,12 +22,19 @@ export default function ProductCard({ product }: ProductCardProps) {
       className="group bg-[#f6e7d2] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full border border-transparent hover:border-neutral-100"
     >
       <div className="aspect-square bg-neutral-50 relative overflow-hidden">
-        {product.image && (
+        {product.image ? (
           <Image
             src={urlFor(product.image).width(400).height(400).url()}
             alt={product.name}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <Image
+            src={pictoProduct}
+            alt=""
+            fill
+            className="object-contain bg-[#791216] p-8 sm:p-12"
           />
         )}
       </div>

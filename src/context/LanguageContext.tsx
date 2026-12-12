@@ -16,6 +16,22 @@ interface LanguageContextType {
   t: (typeof translations)["en"];
 }
 
+/**
+ * Where a language switch lands. Detail pages have a different slug per language,
+ * so they fall back to their listing instead of dropping the visitor on the home page.
+ */
+const SECTION_AFTER_SWITCH: Record<string, string> = {
+  product: "market",
+  equipment: "market",
+  market: "market",
+  checkout: "checkout",
+  post: "blog",
+  blog: "blog",
+  producer: "producers",
+  producers: "producers",
+  locations: "locations",
+};
+
 const LanguageContext = createContext<LanguageContextType | undefined>(
   undefined,
 );
@@ -49,12 +65,8 @@ export const LanguageProvider = ({ children }: { children: ReactNode }) => {
   }, [language]);
 
   const setLanguage = (newLang: Language) => {
-    // Always redirect to home page with new language to avoid 404s on localized slugs
-    if (newLang === "es") {
-      router.push("/");
-    } else {
-      router.push(`/${newLang}`);
-    }
+    const section = SECTION_AFTER_SWITCH[pathname?.split("/")[2] ?? ""];
+    router.push(section ? `/${newLang}/${section}` : `/${newLang}`);
   };
 
   const value = {

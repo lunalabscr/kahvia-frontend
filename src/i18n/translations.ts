@@ -64,6 +64,7 @@ export const translations = {
       backHome: "Go Home",
       related: "You might also like",
       singleOrigin: "Single Origin",
+      metaDescription: "{name} from {price}. Order online from Café Dos Tazas.",
       details: "Details",
       whatsappProductMessage:
         "Hi! I was checking out a product on your site and I'm really interested. Could you give me more details? ☕",
@@ -128,6 +129,9 @@ export const translations = {
       title: "Cart",
       addToCart: "Add to Cart",
       itemAdded: "Item added to cart",
+      viewCart: "View cart",
+      continueShopping: "Continue shopping",
+      clearCart: "Empty cart",
       emptyCart: "Your cart is empty",
       returnShop: "Return to Shop",
       remove: "Remove",
@@ -177,6 +181,7 @@ export const translations = {
       category: "Category",
       related: "More gear",
       notFound: "Equipment not found",
+      metaDescription: "{name}, {price}. Order online from Café Dos Tazas.",
       backHome: "Go Home",
       interestMessage:
         "Hi! I was looking at the {productName} on your site and I'm really interested. Could you give me more details? \u2615",
@@ -246,6 +251,7 @@ export const translations = {
       backHome: "Ir a Inicio",
       related: "También te podría gustar",
       singleOrigin: "Origen Único",
+      metaDescription: "{name} desde {price}. Pídelo en línea en Café Dos Tazas.",
       details: "Detalles",
       whatsappProductMessage:
         "¡Hola! Estaba viendo un producto en su página y me interesa mucho. ¿Podrían darme más información? ☕",
@@ -310,6 +316,9 @@ export const translations = {
       title: "Carrito",
       addToCart: "Añadir al Carrito",
       itemAdded: "Artículo añadido al carrito",
+      viewCart: "Ver carrito",
+      continueShopping: "Seguir comprando",
+      clearCart: "Vaciar carrito",
       emptyCart: "Tu carrito está vacío",
       returnShop: "Volver a la Tienda",
       remove: "Eliminar",
@@ -358,6 +367,7 @@ export const translations = {
       category: "Categoría",
       related: "Más equipo",
       notFound: "Equipo no encontrado",
+      metaDescription: "{name}, {price}. Pídelo en línea en Café Dos Tazas.",
       backHome: "Ir a Inicio",
       interestMessage:
         "¡Hola! Estaba viendo el {productName} en su página y me interesa mucho. ¿Podrían darme más información? \u2615",

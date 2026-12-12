@@ -18,6 +18,8 @@ export function formatPrice(amount: number, language: Language): string {
       {
         style: "currency",
         currency: language === "es" ? "CRC" : "USD",
+        // Colones are never charged in céntimos, so ",00" is only noise.
+        ...(language === "es" ? { maximumFractionDigits: 0 } : {}),
       },
     );
     formatters[language] = formatter;

@@ -8,6 +8,8 @@ import ProductGallery from "@/components/ProductGallery";
 import type { Product } from "@/interfaces/product";
 import { useLanguage } from "@/context/LanguageContext";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import pictoProduct from "@/assets/images/brand/decoration-color/PINTOGRAMA-20.svg";
 import RelatedProducts from "@/components/RelatedProducts";
@@ -66,6 +68,13 @@ export default function ProductView({
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <Link
+          href={`/${language}/market`}
+          className="inline-flex items-center gap-2 mb-6 font-bold text-[#b82324] hover:text-[#791216] transition-colors"
+        >
+          <ArrowLeft size={18} />
+          {t.cart.returnShop}
+        </Link>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
           {/* Left: Image Carousel */}
           <ProductGallery images={allImages} alt={product.name} />
@@ -217,7 +226,11 @@ export default function ProductView({
                 }
                 className="w-full justify-center py-3 px-6 rounded-full font-bold text-[#f6e7d2] bg-[#b82324] hover:bg-[#791216] transition-colors shadow-md"
               >
-                {t.cart.addToCart}
+                {/* Price repeated here: on phones the one by the title is off screen
+                    while the customer is choosing a size. */}
+                <span suppressHydrationWarning>
+                  {t.cart.addToCart} · {formattedPrice}
+                </span>
               </button>
               
               <ContactButton

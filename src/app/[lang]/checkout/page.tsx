@@ -69,8 +69,8 @@ export default function CheckoutPage() {
     const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER;
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
-    // Clear cart and redirect
-    clearCart();
+    // Keep the cart: if WhatsApp fails to open or the customer comes back to
+    // change something, their order is still here.
     window.location.href = whatsappUrl;
   };
 
@@ -183,6 +183,21 @@ export default function CheckoutPage() {
             className="w-full md:w-auto py-4 px-8 rounded-full font-bold text-lg text-[#f6e7d2] bg-[#b82324] hover:bg-[#791216] transition-colors shadow-md"
           >
             {t.cart.checkoutWhatsApp}
+          </button>
+        </div>
+
+        <div className="mt-6 flex justify-between items-center gap-4 font-bold">
+          <Link
+            href={`/${language}/market`}
+            className="text-[#b82324] hover:text-[#791216] underline transition-colors"
+          >
+            {t.cart.continueShopping}
+          </Link>
+          <button
+            onClick={clearCart}
+            className="text-[#791216]/70 hover:text-[#b82324] transition-colors"
+          >
+            {t.cart.clearCart}
           </button>
         </div>
       </div>

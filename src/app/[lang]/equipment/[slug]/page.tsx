@@ -1,6 +1,7 @@
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
-import { translations } from "@/i18n/translations";
+import { translations, type Language } from "@/i18n/translations";
+import { formatPrice } from "@/lib/format";
 import EquipmentView from "@/components/EquipmentView";
 import { MARKET_PROJECTION, sortMarketItems } from "@/sanity/market";
 import type { Equipment } from "@/interfaces/equipment";
@@ -47,17 +48,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title: t.equipment.notFound };
   }
 
-  const description = `${equipment.brand ? `${equipment.brand} ` : ""}${equipment.name} — ${t.market.title}`;
+  const language: Language = lang === "en" ? "en" : "es";
+  const description = t.equipment.metaDescription
+    .replace("{name}", equipment.name)
+    .replace("{price}", formatPrice(equipment.price, language));
 
   return {
     title: `${equipment.name} | Dos Tazas`,
     description,
     alternates: {
+      // No `languages`: each language has its own slug, so the other one 404s.
       canonical: `/${lang}/equipment/${slug}`,
-      languages: {
-        en: `/en/equipment/${slug}`,
-        es: `/es/equipment/${slug}`,
-      },
     },
     openGraph: {
       title: `${equipment.name} | Dos Tazas`,
@@ -86,7 +87,7 @@ export default async function EquipmentPage({ params }: Props) {
           href={`/${lang}/market`}
           className="text-[#b82324] hover:text-[#791216] underline mt-4 font-bold"
         >
-          {t.equipment.backHome}
+          {t.cart.returnShop}
         </Link>
       </div>
     );
