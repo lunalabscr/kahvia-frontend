@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { useLanguage } from "@/context/LanguageContext";
 import Image from "next/image";
 import Link from "next/link";
@@ -18,7 +19,7 @@ export default function SocialsPage() {
 
   if (!mounted) return null;
 
-  const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || "1234567890";
+  const phoneNumber = WHATSAPP_NUMBER;
   const whatsappMessage = encodeURIComponent(t.socials.whatsappMessage);
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${whatsappMessage}`;
 

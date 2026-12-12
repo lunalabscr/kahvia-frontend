@@ -1,7 +1,10 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { PortableText } from "@portabletext/react";
 import Image from "next/image";
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
 import ContactButton from "@/components/ContactButton";
 import ProductGallery from "@/components/ProductGallery";
@@ -43,6 +46,13 @@ export default function EquipmentView({
       </motion.div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <Link
+          href={`/${language}/market`}
+          className="inline-flex items-center gap-2 mb-6 font-bold text-[#b82324] hover:text-[#791216] transition-colors"
+        >
+          <ArrowLeft size={18} />
+          {t.cart.returnShop}
+        </Link>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-20">
           {/* Left: Image Carousel */}
           <ProductGallery images={allImages} alt={equipment.name} />
@@ -115,7 +125,7 @@ export default function EquipmentView({
                   "{productName}",
                   equipment.name,
                 )}
-                phoneNumber={process.env.NEXT_PUBLIC_PHONE_NUMBER}
+                phoneNumber={WHATSAPP_NUMBER}
               />
             </div>
           </div>

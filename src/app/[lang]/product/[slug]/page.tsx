@@ -1,6 +1,7 @@
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
-import { translations } from "@/i18n/translations";
+import { translations, type Language } from "@/i18n/translations";
+import { formatPrice } from "@/lib/format";
 import ProductView from "@/components/ProductView";
 import Link from "next/link";
 
@@ -40,19 +41,25 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
+  const language: Language = lang === "en" ? "en" : "es";
+  // Coffee is priced per presentation; `price` is only a legacy fallback.
+  const price = product.presentations?.[0]?.price ?? product.price;
+  const description = price
+    ? translations[language].product.metaDescription
+        .replace("{name}", product.name)
+        .replace("{price}", formatPrice(price, language))
+    : `${product.name} | Café Dos Tazas`;
+
   return {
     title: `${product.name} | Dos Tazas`,
-    description: `Buy ${product.name} - ${product.price}`,
+    description,
     alternates: {
+      // No `languages`: each language has its own slug, so the other one 404s.
       canonical: `/${lang}/product/${slug}`,
-      languages: {
-        en: `/en/product/${slug}`,
-        es: `/es/product/${slug}`,
-      },
     },
     openGraph: {
       title: `${product.name} | Dos Tazas`,
-      description: `Buy ${product.name} - ${product.price} $`,
+      description,
       type: "website",
       url: `/${lang}/product/${slug}`,
       locale: lang,
@@ -74,10 +81,10 @@ export default async function ProductPage({ params }: Props) {
       <div className="min-h-screen flex flex-col justify-center items-center font-gotham bg-[#f6e7d2] text-[#791216]">
         {t.product.notFound}{" "}
         <Link
-          href={`/${lang}/`}
+          href={`/${lang}/market`}
           className="text-[#b82324] hover:text-primary-700 underline mt-4 font-bold"
         >
-          {t.product.backHome}
+          {t.cart.returnShop}
         </Link>
       </div>
     );

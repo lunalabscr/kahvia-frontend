@@ -1,3 +1,4 @@
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { MessageCircle } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -10,7 +11,7 @@ interface ContactButtonProps {
 
 export default function ContactButton({
   text,
-  phoneNumber = "1234567890", // Placeholder, ideally this should be a prop or env variable if global
+  phoneNumber = WHATSAPP_NUMBER,
   message,
   className = "",
 }: ContactButtonProps) {

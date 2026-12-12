@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import pictoProduct from "@/assets/images/brand/decoration-color/PINTOGRAMA-20.svg";
 import { ArrowRight } from "lucide-react";
 import { urlFor } from "@/sanity/image";
 import { useLanguage } from "@/context/LanguageContext";
@@ -28,12 +29,19 @@ export default function MarketCard({ item }: MarketCardProps) {
       }`}
     >
       <div className="aspect-square bg-neutral-50 relative overflow-hidden">
-        {item.image && (
+        {item.image ? (
           <Image
             src={urlFor(item.image).width(400).height(400).url()}
             alt={item.name}
             fill
             className="object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <Image
+            src={pictoProduct}
+            alt=""
+            fill
+            className="object-contain bg-[#791216] p-8 sm:p-12"
           />
         )}
         {!item.inStock && (
@@ -43,7 +51,7 @@ export default function MarketCard({ item }: MarketCardProps) {
         )}
       </div>
 
-      <div className="p-6 flex flex-col grow bg-[#b82324]">
+      <div className="p-4 sm:p-6 flex flex-col grow bg-[#b82324]">
         <div className="mb-2 flex flex-wrap gap-2 items-center">
           <span className="text-xs font-bold tracking-wider text-[#f6e7d2] uppercase line-clamp-1">
             {badge}
@@ -52,16 +60,16 @@ export default function MarketCard({ item }: MarketCardProps) {
             {t.market.filters[item.category]}
           </span>
         </div>
-        <h3 className="text-lg md:text-xl font-gotham font-black text-[#f6e7d2] mb-2 leading-tight group-hover:text-white transition-colors">
+        <h3 className="text-base sm:text-lg md:text-xl font-gotham font-black text-[#f6e7d2] mb-2 leading-tight group-hover:text-white transition-colors">
           {item.name}
         </h3>
 
         <div className="mt-auto pt-4 flex justify-between items-end border-t border-[#f6e7d2]/50">
-          <span className="text-[#f6e7d2] font-bold text-lg" suppressHydrationWarning>
+          <span className="text-[#f6e7d2] font-bold text-base sm:text-lg" suppressHydrationWarning>
             {isFromPrice && `${t.market.from} `}
             {formatPrice(item.price, language)}
           </span>
-          <div className="flex items-center gap-1 text-sm font-medium text-[#f6e7d2]">
+          <div className="hidden sm:flex items-center gap-1 text-sm font-medium text-[#f6e7d2]">
             {t.product.details}
             <ArrowRight
               size={16}

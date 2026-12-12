@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import ContactButton from "./ContactButton";
 import { useLanguage } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
@@ -26,7 +27,7 @@ export default function Contact() {
 
         <ContactButton
           message={t.contact.buttonMessage}
-          phoneNumber={process.env.NEXT_PUBLIC_PHONE_NUMBER}
+          phoneNumber={WHATSAPP_NUMBER}
         />
       </div>
     </motion.section>
