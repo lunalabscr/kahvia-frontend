@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { useLanguage } from "@/context/LanguageContext";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
@@ -13,7 +14,7 @@ export default function FloatingWhatsApp() {
     return null;
   }
 
-  const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER || "1234567890"; // Fallback if missing
+  const phoneNumber = WHATSAPP_NUMBER;
   const message = isProductPage ? t.product.whatsappProductMessage : t.contact.whatsappBaseMessage;
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;

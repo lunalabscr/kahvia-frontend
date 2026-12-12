@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { useCart } from "@/context/CartContext";
 import { useLanguage } from "@/context/LanguageContext";
 import { urlFor } from "@/sanity/image";
@@ -66,7 +67,7 @@ export default function CheckoutPage() {
     }
 
     const encodedMessage = encodeURIComponent(message);
-    const phoneNumber = process.env.NEXT_PUBLIC_PHONE_NUMBER;
+    const phoneNumber = WHATSAPP_NUMBER;
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
 
     // Keep the cart: if WhatsApp fails to open or the customer comes back to

@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { PortableText } from "@portabletext/react";
 import Image from "next/image";
 import Link from "next/link";
@@ -124,7 +125,7 @@ export default function EquipmentView({
                   "{productName}",
                   equipment.name,
                 )}
-                phoneNumber={process.env.NEXT_PUBLIC_PHONE_NUMBER}
+                phoneNumber={WHATSAPP_NUMBER}
               />
             </div>
           </div>

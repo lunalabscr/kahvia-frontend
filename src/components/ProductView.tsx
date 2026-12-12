@@ -1,5 +1,6 @@
 "use client";
 
+import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { useState } from "react";
 import { urlFor } from "@/sanity/image";
 import { PortableText } from "@portabletext/react";
@@ -236,7 +237,7 @@ export default function ProductView({
               <ContactButton
                 className="w-full justify-center"
                 message={`${t.product.interestMessage.replace("{productName}", product.name)} [${t.product.options.amount}: ${(t.product.values.amount as any)[selectedAmount] || selectedAmount}, ${t.product.options.roast}: ${t.product.values.roast[selectedRoast]}, ${t.product.options.grind}: ${t.product.values.grind[selectedGrind]}]`}
-                phoneNumber={process.env.NEXT_PUBLIC_PHONE_NUMBER}
+                phoneNumber={WHATSAPP_NUMBER}
               />
             </div>
           </div>
