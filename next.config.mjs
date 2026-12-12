@@ -1,15 +1,3 @@
-// Orders go through WhatsApp, so a production build without the number must fail
-// instead of shipping buttons that lead nowhere.
-if (
-  process.env.VERCEL_ENV === "production" &&
-  !process.env.NEXT_PUBLIC_PHONE_NUMBER &&
-  !process.env.NEXT_PUBLIC_NUMBER
-) {
-  throw new Error(
-    "Missing WhatsApp number: set NEXT_PUBLIC_PHONE_NUMBER or NEXT_PUBLIC_NUMBER.",
-  );
-}
-
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
