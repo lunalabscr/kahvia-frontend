@@ -4,6 +4,11 @@
 @theme {
   --font-titan: "Titan One", sans-serif;
   --font-gotham: "Gotham", sans-serif;
+
+  --color-dt-red: #b82324;
+  --color-dt-wine: #791216;
+  --color-dt-cream: #f6e7d2;
+  --color-dt-brown: #331717;
 }
 
 :root {

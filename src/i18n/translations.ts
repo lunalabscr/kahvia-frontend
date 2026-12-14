@@ -10,6 +10,7 @@ export const translations = {
       blog: "Blog",
       contact: "Contact",
       locations: "Locations",
+      menu: "Menu",
     },
     home: {
       seo: {
@@ -175,6 +176,17 @@ export const translations = {
       emptyTitle: "Nothing here yet",
       emptySubtitle: "We couldn't find any products in this category.",
     },
+    cafeteriaMenu: {
+      title: "Our Menu",
+      subtitle: "Specialty coffee roasted in-house, smoothies and waffles.",
+      metaDescription:
+        "Café Dos Tazas menu: hot and iced coffee, smoothies, juices, pastries and waffles, with prices in colones.",
+      categoriesLabel: "Menu categories",
+      coffeeOfTheDayNote: "Filter coffee",
+      signatureLabel: "Signature shake",
+      vegetarian: "Vegetarian",
+      vegetarianLegend: "Vegetarian option",
+    },
     equipment: {
       specs: "Specifications",
       brand: "Brand",
@@ -196,6 +208,7 @@ export const translations = {
       blog: "Blog",
       contact: "Contacto",
       locations: "Ubicaciones",
+      menu: "Menú",
     },
     home: {
       seo: {
@@ -360,6 +373,17 @@ export const translations = {
       soldOut: "Agotado",
       emptyTitle: "Nada por aquí todavía",
       emptySubtitle: "No encontramos productos en esta categoría.",
+    },
+    cafeteriaMenu: {
+      title: "Nuestro Menú",
+      subtitle: "Café de especialidad tostado en casa, batidos y waffles.",
+      metaDescription:
+        "Menú de Café Dos Tazas: café caliente y frío, batidos, jugos, repostería y waffles, con precios en colones.",
+      categoriesLabel: "Categorías del menú",
+      coffeeOfTheDayNote: "Café Filtrado",
+      signatureLabel: "Batido Insignia",
+      vegetarian: "Vegetariano",
+      vegetarianLegend: "Producto Vegetariano",
     },
     equipment: {
       specs: "Especificaciones",

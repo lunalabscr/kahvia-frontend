@@ -28,6 +28,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const sectionRoutes = ["en", "es"].flatMap((lang) =>
     [
       { path: "market", priority: 0.9, frequency: "daily" as const },
+      { path: "menu", priority: 0.8, frequency: "weekly" as const },
       { path: "producers", priority: 0.7, frequency: "weekly" as const },
       { path: "locations", priority: 0.7, frequency: "weekly" as const },
       { path: "blog", priority: 0.7, frequency: "daily" as const },

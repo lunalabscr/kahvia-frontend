@@ -61,6 +61,7 @@ export default function Navbar() {
   const navLinks = [
     { name: t.nav.home, href: "#", icon: Home },
     { name: t.nav.about, href: "#about", icon: Info },
+    { name: t.nav.menu, href: "menu", icon: Coffee },
     { name: t.nav.market, href: "market", icon: Store },
     { name: t.nav.blog, href: "#blog", icon: FileText },
     { name: t.nav.contact, href: "#contact", icon: Phone },
