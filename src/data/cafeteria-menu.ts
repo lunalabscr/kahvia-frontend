@@ -98,11 +98,12 @@ export const cafeteriaMenuCategories: CafeteriaMenuCategory[] = [
   {
     id: "reposteria",
     title: { es: "Repostería", en: "Pastries" },
-    items: [
-      { name: "Galleta", price: 500 },
-      { name: "Napolitana", price: 800, ingredients: ["Chocolate"] },
-      { name: "Salados", price: 1500, ingredients: ["Empanadas"] },
-    ],
+    // Pastries rotate every week, so the menu points people to ask instead of listing them.
+    items: [],
+    note: {
+      es: "Pregunta por nuestra repostería: cambia todas las semanas.",
+      en: "Ask about our pastries: they change every week.",
+    },
   },
   {
     id: "waffles",

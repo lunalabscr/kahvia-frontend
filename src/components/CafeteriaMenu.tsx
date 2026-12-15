@@ -95,11 +95,17 @@ function MenuCategorySection({
         </h2>
         {category.size && <SizeTag size={category.size} />}
       </div>
-      <ul className="divide-y divide-dt-cream/15">
-        {category.items.map((item) => (
-          <MenuItemRow key={item.name} item={item} text={text} />
-        ))}
-      </ul>
+      {category.note ? (
+        <p className="font-medium text-dt-cream/90">
+          {category.note[language]}
+        </p>
+      ) : (
+        <ul className="divide-y divide-dt-cream/15">
+          {category.items.map((item) => (
+            <MenuItemRow key={item.name} item={item} text={text} />
+          ))}
+        </ul>
+      )}
     </section>
   );
 }

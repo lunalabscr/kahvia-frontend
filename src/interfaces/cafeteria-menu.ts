@@ -18,4 +18,6 @@ export interface CafeteriaMenuCategory {
   /** Size shared by every item in the category (e.g. "12oz"). */
   size?: string;
   items: CafeteriaMenuItem[];
+  /** Shown instead of the item list when the category changes too often to list (e.g. weekly pastries). */
+  note?: LocalizedText;
 }
