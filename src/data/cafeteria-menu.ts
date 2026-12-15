@@ -107,7 +107,11 @@ export const cafeteriaMenuCategories: CafeteriaMenuCategory[] = [
   },
   {
     id: "waffles",
-    title: { es: "Waffles", en: "Waffles" },
+    title: { es: "Waffles y Paninis", en: "Waffles & Paninis" },
+    subtitle: {
+      es: "Escoge tu variante favorita",
+      en: "Choose your favorite style",
+    },
     items: [
       {
         name: "Desayuno",

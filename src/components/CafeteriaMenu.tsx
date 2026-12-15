@@ -95,6 +95,11 @@ function MenuCategorySection({
         </h2>
         {category.size && <SizeTag size={category.size} />}
       </div>
+      {category.subtitle && (
+        <p className="-mt-3 mb-4 text-sm text-dt-cream/80">
+          {category.subtitle[language]}
+        </p>
+      )}
       {category.note ? (
         <p className="font-medium text-dt-cream/90">
           {category.note[language]}
