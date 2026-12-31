@@ -65,4 +65,6 @@ export interface HomeHero {
   title?: string;
   text?: string;
   image?: PhotoWithAlt;
+  /** Address of the background video. */
+  video?: string | null;
 }

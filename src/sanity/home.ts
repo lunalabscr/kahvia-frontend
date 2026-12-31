@@ -37,7 +37,7 @@ const DEFAULT_SECTIONS: HomeSectionType[] = [
 
 const HOME_QUERY = `{
   "page": *[_type == "homePage" && _id == "homePage-" + $lang][0]{
-    hero,
+    hero{..., "video": video.asset->url},
     sections[]{
       ...,
       "itemIds": items[]._ref,
