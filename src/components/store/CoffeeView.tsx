@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ProductGallery, {
   type GalleryPhoto,
 } from "@/components/store/ProductGallery";
@@ -12,7 +12,7 @@ import type { ShopSettings } from "@/interfaces/home";
 import type { MarketItem } from "@/interfaces/market";
 import type { Product } from "@/interfaces/product";
 import { coffeeLine, formatOptions } from "@/lib/cart";
-import { formatWeight } from "@/lib/coffee";
+import { formatWeight, SIZE_PARAM } from "@/lib/coffee";
 
 export const ROASTS = ["medium", "mediumDark"] as const;
 const GRINDS = ["bean", "dripper", "frenchPress", "espresso"] as const;
@@ -43,6 +43,14 @@ export default function CoffeeView({
   const [amount, setAmount] = useState(presentations[0]?.weight ?? "");
   const [roast, setRoast] = useState<(typeof ROASTS)[number]>("medium");
   const [grind, setGrind] = useState<(typeof GRINDS)[number]>("bean");
+
+  // Read after mount so the page itself stays static.
+  useEffect(() => {
+    const size = new URLSearchParams(window.location.search).get(SIZE_PARAM);
+    if (size && coffee.presentations?.some(({ weight }) => weight === size)) {
+      setAmount(size);
+    }
+  }, [coffee.presentations]);
 
   const price =
     presentations.find(({ weight }) => weight === amount)?.price ??

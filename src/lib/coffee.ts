@@ -1,6 +1,9 @@
 import type { Language } from "@/i18n/translations";
 import type { Product } from "@/interfaces/product";
 
+/** Opens a coffee's page with the size already chosen. */
+export const SIZE_PARAM = "size";
+
 /** "Blend de Don Elí, honey o natural. Tueste medio." from whichever fields are filled. */
 export function coffeeSummary(coffee: Product, language: Language): string {
   const { variety, producer, process, roastLevel } = coffee;
