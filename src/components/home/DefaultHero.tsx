@@ -92,7 +92,7 @@ export default function DefaultHero({
           {title}
         </div>
         <div
-          className={`relative mt-4 min-h-[22svh] w-full grow overflow-hidden desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 ${isCutout ? "" : "desk:rounded-tl-[clamp(80px,12vw,220px)]"}`}
+          className={`relative mt-4 min-h-[22svh] short-phone:min-h-[16svh] w-full grow overflow-hidden desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 ${isCutout ? "" : "desk:rounded-tl-[clamp(80px,12vw,220px)]"}`}
         >
           <Image
             src={image}
