@@ -35,7 +35,7 @@ function CoffeeCard({ coffee }: { coffee: Product }) {
   return (
     <article className="@container rounded-panel min-w-0 flex-[0_0_86%] bg-dt-cream px-[clamp(22px,2.4vw,40px)] py-9 even:bg-dt-blush desk:flex-1">
       {/* Photo beside the text when the card is wide, between it when narrow. */}
-      <div className="flex h-full flex-col @lg:grid @lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] @lg:grid-rows-[1fr_auto] @lg:gap-x-8">
+      <div className="flex h-full flex-col @min-[480px]:grid @min-[480px]:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] @min-[480px]:grid-rows-[1fr_auto] @min-[480px]:gap-x-6">
         <div>
           <h3 className="font-titan text-[clamp(28px,2.3vw,38px)] leading-[1.04]">
             <Link href={`/${language}/product/${coffee.slug.current}`}>
@@ -55,7 +55,7 @@ function CoffeeCard({ coffee }: { coffee: Product }) {
           href={`/${language}/product/${coffee.slug.current}`}
           tabIndex={-1}
           aria-hidden
-          className="relative mt-5 mb-[22px] block h-[250px] transition-transform duration-500 @lg:col-start-1 @lg:row-span-2 @lg:row-start-1 @lg:my-0 @lg:h-[clamp(300px,23vw,360px)] motion-safe:hover:scale-[1.02] motion-safe:hover:-rotate-2"
+          className="relative mt-5 mb-[22px] block h-[250px] transition-transform duration-500 @min-[480px]:col-start-1 @min-[480px]:row-span-2 @min-[480px]:row-start-1 @min-[480px]:my-0 @min-[480px]:h-[clamp(300px,23vw,360px)] motion-safe:hover:scale-[1.02] motion-safe:hover:-rotate-2"
         >
           <CoffeePicture
             coffee={coffee}
@@ -63,7 +63,7 @@ function CoffeeCard({ coffee }: { coffee: Product }) {
           />
         </Link>
         {selected && (
-          <div className="mt-auto @lg:mt-6">
+          <div className="mt-auto @min-[480px]:mt-6">
             <OptionPills
               label={t.home.coffees.size.replace("{name}", coffee.name)}
               hideLabel
