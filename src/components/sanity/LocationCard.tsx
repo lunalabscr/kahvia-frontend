@@ -25,13 +25,13 @@ export default function LocationCard({ location }: LocationCardProps) {
           />
         </div>
       )}
-      <div className="flex grow flex-col items-start p-[clamp(22px,2.6vw,40px)]">
+      <div className="flex grow flex-col items-start p-[clamp(22px,2vw,28px)]">
         <p className="text-dt-wine">
           {[t.locations.filters[location.type], location.city]
             .filter(Boolean)
             .join(", ")}
         </p>
-        <h2 className="mt-1.5 text-[clamp(20px,1.8vw,27px)] leading-tight font-bold">
+        <h2 className="mt-1.5 text-[clamp(20px,1.6vw,22px)] leading-tight font-bold">
           {location.name}
         </h2>
         {location.description && (

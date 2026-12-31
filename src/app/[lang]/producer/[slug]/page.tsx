@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   const t = translations[lang as "en" | "es"] || translations.en;
   const regularKeywords = t.home.seo.keywords;
-  
+
   const seoKeywords = producer.seo?.keywords;
   const itemKeywords = Array.isArray(seoKeywords)
     ? seoKeywords.join(", ")
@@ -58,7 +58,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .join(", ");
 
   const metaTitle = producer.seo?.metaTitle || `${producer.name} | Dos Tazas`;
-  const metaDescription = producer.seo?.metaDescription || t.producers.metaDescription.replace("{name}", producer.name);
+  const metaDescription =
+    producer.seo?.metaDescription ||
+    t.producers.metaDescription.replace("{name}", producer.name);
 
   return {
     title: metaTitle,
@@ -112,16 +114,16 @@ export default async function ProducerPage({ params }: Props) {
     <>
       <SiteHeader>
         <div className="grid desk:grid-cols-2">
-          <div className="px-page flex flex-col justify-center py-[clamp(20px,4vw,64px)]">
-            <h1 className="text-[clamp(34px,4.6vw,70px)] leading-[1.04] font-bold text-balance">
+          <div className="px-page flex flex-col justify-center py-[clamp(20px,2.6vw,40px)]">
+            <h1 className="text-[clamp(34px,3.2vw,48px)] leading-[1.04] font-bold text-balance">
               {name}
             </h1>
             {location && (
-              <p className="mt-4 text-[clamp(18px,1.7vw,24px)]">{location}</p>
+              <p className="mt-4 text-[clamp(18px,1.4vw,21px)]">{location}</p>
             )}
           </div>
           {mainImage && (
-            <div className="relative min-h-[clamp(300px,36vw,560px)]">
+            <div className="relative min-h-[clamp(300px,25vw,380px)]">
               <Image
                 src={urlFor(mainImage).width(1400).url()}
                 alt={mainImage.alt || name}
@@ -152,7 +154,7 @@ export default async function ProducerPage({ params }: Props) {
         </div>
         {gallery && gallery.length > 0 && (
           <section className="pt-section">
-            <h2 className="font-titan text-[clamp(28px,2.96vw,45px)] leading-[1.04]">
+            <h2 className="font-titan text-[clamp(28px,2.4vw,36px)] leading-[1.04]">
               {t.producers.gallery}
             </h2>
             <ProducerGallery images={gallery} />

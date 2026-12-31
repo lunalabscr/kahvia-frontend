@@ -50,7 +50,7 @@ export default async function MarketPage({ params }: Props) {
           <Image
             src={moka}
             alt=""
-            className="absolute right-[clamp(16px,7vw,120px)] bottom-[clamp(20px,3vw,48px)] h-[92px] w-auto rotate-[7deg] desk:h-[clamp(150px,14vw,220px)]"
+            className="absolute right-[clamp(16px,7vw,120px)] bottom-[clamp(20px,2vw,30px)] h-[92px] w-auto rotate-[7deg] desk:h-[clamp(110px,10vw,140px)]"
           />
         }
       />

@@ -30,7 +30,7 @@ export default function FloatingWhatsApp() {
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 right-5 desk:bottom-8 desk:right-8 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-xl hover:shadow-2xl transition-shadow duration-300"
+      className="fixed bottom-6 right-5 desk:bottom-8 desk:right-8 z-50 flex items-center justify-center w-14 h-14 bg-[#25D366] text-white rounded-full shadow-xl hover:shadow-2xl transition-shadow duration-300"
       aria-label="WhatsApp"
     >
       <svg

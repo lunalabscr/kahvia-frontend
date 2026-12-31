@@ -77,7 +77,7 @@ function Section({
       return (
         <section
           aria-label={t.shipping.label}
-          className="px-page pt-[clamp(28px,3.4vw,52px)]"
+          className="px-page pt-[clamp(28px,2.4vw,36px)]"
         >
           <ShippingInfo
             settings={data.settings}

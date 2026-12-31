@@ -18,10 +18,10 @@ export default function Business({ section, t }: BusinessProps) {
   return (
     <section
       id="business"
-      className="px-[clamp(8px,1vw,16px)] pb-[clamp(56px,7vw,112px)]"
+      className="px-[clamp(8px,1vw,16px)] pb-[clamp(56px,4.6vw,76px)]"
     >
       <div className="rounded-panel flex overflow-hidden bg-dt-espresso text-dt-cream">
-        <div className="px-page flex min-w-0 flex-1 flex-col items-start justify-center py-[clamp(36px,4.4vw,68px)]">
+        <div className="px-page flex min-w-0 flex-1 flex-col items-start justify-center py-[clamp(36px,3vw,48px)]">
           <h2 className="text-section">
             {section.title || t.home.business.title}
           </h2>
@@ -36,7 +36,7 @@ export default function Business({ section, t }: BusinessProps) {
             <MessageCircle size={19} aria-hidden />
           </a>
         </div>
-        <div className="relative hidden min-h-[clamp(360px,34vw,520px)] flex-1 desk:block">
+        <div className="relative hidden min-h-[clamp(270px,23vw,340px)] flex-1 desk:block">
           <Image
             src={image ? urlFor(image).width(1500).url() : roaster}
             alt={image?.alt || t.home.business.imageAlt}

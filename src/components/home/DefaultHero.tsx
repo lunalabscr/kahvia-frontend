@@ -26,9 +26,9 @@ export default function DefaultHero({
 
   return (
     <>
-      <div className="relative desk:flex desk:h-[clamp(500px,45vw,760px)] desk:items-center">
+      <div className="relative desk:flex desk:h-[clamp(400px,33vw,520px)] desk:items-center">
         <h1
-          className="px-page relative z-10 font-brush text-[calc(22vw*var(--fit))] leading-[0.94] desk:text-[calc(clamp(88px,12vw,196px)*var(--fit))]"
+          className="px-page relative z-10 font-brush text-[calc(22vw*var(--fit))] leading-[0.94] desk:text-[calc(clamp(72px,8.4vw,132px)*var(--fit))]"
           style={{ "--fit": heroScale(lines) } as React.CSSProperties}
         >
           {lines.map((line) => (
@@ -48,8 +48,8 @@ export default function DefaultHero({
           />
         </div>
       </div>
-      <div className="px-page flex flex-col gap-x-8 gap-y-[26px] bg-dt-blush pt-[34px] pb-[38px] text-dt-espresso desk:flex-row desk:items-center desk:justify-between desk:pb-[34px]">
-        <p className="max-w-[30em] text-[clamp(19px,1.65vw,21px)] leading-normal">
+      <div className="px-page flex flex-col gap-x-8 gap-y-[26px] bg-dt-blush pt-[34px] pb-[38px] text-dt-espresso desk:flex-row desk:items-center desk:justify-between desk:py-6">
+        <p className="max-w-[30em] text-[clamp(19px,1.4vw,20px)] leading-normal">
           {hero.text || t.home.hero.text}
         </p>
         <div className="flex shrink-0 flex-wrap gap-3">

@@ -17,7 +17,7 @@ export default function SectionHeading({
       <div className="min-w-0 flex-[1_1_320px]">
         <h2 className="text-section">{title}</h2>
         {subtitle && (
-          <p className="mt-3 max-w-[34em] text-[clamp(17px,1.45vw,20px)] leading-normal text-dt-wine">
+          <p className="mt-3 max-w-[34em] text-[clamp(17px,1.3vw,19px)] leading-normal text-dt-wine">
             {subtitle}
           </p>
         )}

@@ -5,13 +5,7 @@ import { useLanguage } from "@/context/LanguageContext";
 import { urlFor } from "@/sanity/image";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowRight,
-  MessageCircle,
-  Minus,
-  Plus,
-  Trash2,
-} from "lucide-react";
+import { ArrowRight, MessageCircle, Minus, Plus, Trash2 } from "lucide-react";
 import CupsBadge from "@/components/ui/CupsBadge";
 import SiteHeader from "@/components/SiteHeader";
 import { pill } from "@/components/ui/pill";
@@ -37,7 +31,9 @@ function CartRow({ item }: { item: CartItem }) {
       >
         {item.image ? (
           <Image
-            src={urlFor(item.image as SanityImageSource).width(240).url()}
+            src={urlFor(item.image as SanityImageSource)
+              .width(240)
+              .url()}
             alt=""
             fill
             sizes="96px"
@@ -68,7 +64,10 @@ function CartRow({ item }: { item: CartItem }) {
           >
             <Minus size={18} aria-hidden />
           </button>
-          <span aria-live="polite" className="min-w-[22px] text-center font-bold">
+          <span
+            aria-live="polite"
+            className="min-w-[22px] text-center font-bold"
+          >
             {item.quantity}
           </span>
           <button
@@ -100,9 +99,9 @@ function EmptyCart() {
   const { t, language } = useLanguage();
 
   return (
-    <div className="px-page flex flex-col items-center pt-10 pb-[clamp(72px,9vw,140px)] text-center">
+    <div className="px-page flex flex-col items-center pt-10 pb-[clamp(72px,6vw,96px)] text-center">
       <CupsBadge className="h-[170px]" />
-      <h1 className="mt-7 font-titan text-[clamp(30px,3.2vw,47px)] leading-[1.04]">
+      <h1 className="mt-7 font-titan text-[clamp(30px,2.6vw,38px)] leading-[1.04]">
         {t.cart.emptyCart}
       </h1>
       <p className="mt-3 mb-6 text-[17px]">{t.cart.emptyCartText}</p>
@@ -124,7 +123,10 @@ export default function CheckoutPage() {
 
   // Trigger GA4 view_cart event on mount
   useEffect(() => {
-    if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+    if (
+      typeof window !== "undefined" &&
+      typeof (window as any).gtag === "function"
+    ) {
       (window as any).gtag("event", "view_cart", {
         currency,
         value: cartTotal,
@@ -139,7 +141,10 @@ export default function CheckoutPage() {
     // Generate WhatsApp Message
     const itemsText = cartItems
       .map((item) => {
-        const formattedPrice = formatPrice(item.price * item.quantity, cartLanguage);
+        const formattedPrice = formatPrice(
+          item.price * item.quantity,
+          cartLanguage,
+        );
         const template = item.options.length
           ? t.cart.whatsappItemTemplate.replace(
               "{options}",
@@ -159,7 +164,10 @@ export default function CheckoutPage() {
       .replace("{total}", formattedTotal);
 
     // Trigger GA4 begin_checkout event
-    if (typeof window !== "undefined" && typeof (window as any).gtag === "function") {
+    if (
+      typeof window !== "undefined" &&
+      typeof (window as any).gtag === "function"
+    ) {
       (window as any).gtag("event", "begin_checkout", {
         currency,
         value: cartTotal,
@@ -184,11 +192,11 @@ export default function CheckoutPage() {
   return (
     <>
       <SiteHeader />
-      <div className="px-page pt-5 pb-[clamp(64px,8vw,120px)]">
-        <h1 className="font-titan text-[clamp(32px,3.35vw,51px)] leading-[1.04]">
+      <div className="px-page pt-5 pb-[clamp(64px,5vw,84px)]">
+        <h1 className="font-titan text-[clamp(32px,2.6vw,38px)] leading-[1.04]">
           {t.cart.title}
         </h1>
-        <div className="mt-[clamp(20px,2.2vw,32px)] grid items-start gap-x-[clamp(28px,4.4vw,72px)] gap-y-9 desk:grid-cols-[1.8fr_minmax(320px,1fr)]">
+        <div className="mt-[clamp(20px,2.2vw,32px)] grid items-start gap-x-[clamp(28px,4vw,56px)] gap-y-9 desk:grid-cols-[1.8fr_minmax(320px,1fr)]">
           <div className="min-w-0">
             <div className="border-b border-dt-espresso">
               {cartItems.map((item) => (

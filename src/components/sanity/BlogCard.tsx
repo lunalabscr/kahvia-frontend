@@ -35,7 +35,7 @@ export default function BlogCard({ post }: BlogCardProps) {
           day: "numeric",
         })}
       </span>
-      <h2 className="mt-1.5 text-[clamp(20px,1.7vw,25px)] leading-[1.28] font-bold">
+      <h2 className="mt-1.5 text-[clamp(20px,1.6vw,22px)] leading-[1.28] font-bold">
         {post.title}
       </h2>
       {post.excerpt && (

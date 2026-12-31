@@ -39,7 +39,7 @@ export default function KitView({ kit, settings, relatedItems }: KitViewProps) {
       relatedItems={relatedItems}
       showRoast={hasCoffee}
       gallery={
-        <div className="rounded-panel relative h-[clamp(380px,47vw,720px)] overflow-hidden bg-dt-blush p-[clamp(0px,2vw,36px)]">
+        <div className="rounded-panel relative h-[clamp(380px,33vw,480px)] overflow-hidden bg-dt-blush p-[clamp(0px,2vw,36px)]">
           <KitPicture kit={kit} sizes="(min-width: 860px) 50vw, 100vw" />
         </div>
       }

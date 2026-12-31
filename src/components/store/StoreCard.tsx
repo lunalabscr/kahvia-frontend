@@ -34,7 +34,9 @@ export function itemPrice(
 
 export function StorePicture({ item }: { item: MarketItem }) {
   if (item._type === "kit") {
-    return <KitPicture kit={{ ...item, items: item.items ?? [] }} sizes={SIZES} />;
+    return (
+      <KitPicture kit={{ ...item, items: item.items ?? [] }} sizes={SIZES} />
+    );
   }
   if (item._type === "product") {
     return <CoffeePicture coffee={item} alt="" sizes={SIZES} />;
@@ -100,7 +102,7 @@ export default function StoreCard({ item }: { item: MarketItem }) {
       <Link
         href={itemHref(item, language)}
         aria-label={t.market.view.replace("{name}", item.name)}
-        className={`group rounded-panel relative block h-[200px] overflow-hidden p-4 desk:h-[clamp(300px,31vw,480px)] desk:p-[26px] ${background}`}
+        className={`group rounded-panel relative block h-[200px] overflow-hidden p-4 desk:h-[clamp(210px,18vw,250px)] desk:p-5 ${background}`}
       >
         {item.isSeasonal && (
           <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-dt-red px-[13px] py-[7px] text-sm font-bold text-white desk:top-[18px] desk:left-[18px]">
@@ -111,19 +113,19 @@ export default function StoreCard({ item }: { item: MarketItem }) {
           <StorePicture item={item} />
         </span>
       </Link>
-      <h2 className="mt-5 text-[16px] leading-[1.15] font-bold desk:text-[clamp(18.5px,1.55vw,23px)]">
+      <h2 className="mt-5 text-[16px] desk:mt-4 leading-[1.15] font-bold desk:text-[18.5px]">
         <Link href={itemHref(item, language)}>{item.name}</Link>
       </h2>
-      <p className="mt-2 text-[15px] leading-[1.4] text-dt-wine desk:text-[17px]">
+      <p className="mt-2 text-[15px] leading-[1.4] text-dt-wine desk:text-base">
         {item.detail || t.market.categories[item.category]}
       </p>
       {item.tastingNotes && item.tastingNotes.length > 0 && (
-        <p className="mt-2 text-[15px] leading-[1.4] font-bold desk:text-[17px]">
+        <p className="mt-2 text-[15px] leading-[1.4] font-bold desk:text-base">
           {item.tastingNotes.join(", ")}
         </p>
       )}
       <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
-        <strong className="text-[17px] leading-tight desk:text-[22px]">
+        <strong className="text-[17px] leading-tight desk:text-[17px]">
           {itemPrice(item, t, language)}
         </strong>
         <StoreAction item={item} />
@@ -138,19 +140,21 @@ export function KitBanner({ item }: { item: MarketItem }) {
 
   return (
     <article className="rounded-panel col-span-full flex flex-wrap items-center overflow-hidden bg-dt-blush">
-      <div className="min-w-0 flex-[1_1_280px] p-[clamp(24px,4vw,64px)]">
-        <h2 className="font-titan text-[clamp(28px,2.96vw,45px)] leading-[1.04]">
+      <div className="min-w-0 flex-[1_1_280px] p-[clamp(24px,3vw,44px)]">
+        <h2 className="font-titan text-[clamp(28px,2.4vw,36px)] leading-[1.04]">
           <Link href={itemHref(item, language)}>{item.name}</Link>
         </h2>
         <p className="mt-3.5 max-w-[26em] text-[17px] leading-normal">
           {item.detail}
         </p>
         <div className="mt-[22px] flex flex-wrap items-center gap-x-6 gap-y-3.5">
-          <strong className="text-[22px]">{itemPrice(item, t, language)}</strong>
+          <strong className="text-[22px]">
+            {itemPrice(item, t, language)}
+          </strong>
           <StoreAction item={item} />
         </div>
       </div>
-      <div className="relative h-[230px] min-w-0 flex-[1_1_280px] desk:h-[clamp(300px,30vw,440px)]">
+      <div className="relative h-[230px] min-w-0 flex-[1_1_280px] desk:h-[clamp(240px,20vw,300px)]">
         <StorePicture item={item} />
       </div>
     </article>

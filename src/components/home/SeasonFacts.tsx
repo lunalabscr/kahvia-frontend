@@ -23,11 +23,11 @@ export default function SeasonFacts({ coffee, t }: SeasonFactsProps) {
   if (facts.length === 0) return null;
 
   return (
-    <dl className="px-page grid grid-cols-2 gap-x-7 gap-y-[22px] bg-dt-cream py-7 desk:flex">
+    <dl className="px-page grid grid-cols-2 gap-x-7 gap-y-[22px] bg-dt-cream py-7 desk:pt-3 desk:pb-6 desk:flex">
       {facts.map(({ label, value }) => (
         <div key={label} className="min-w-0 desk:flex-1">
           <dt className="text-sm font-bold text-dt-wine">{label}</dt>
-          <dd className="mt-1.5 text-[clamp(18px,1.6vw,22px)] leading-tight font-bold">
+          <dd className="mt-1.5 text-[clamp(18px,1.4vw,19px)] leading-tight font-bold">
             {value}
           </dd>
         </div>

@@ -58,9 +58,11 @@ export default function Visit(props: VisitProps) {
   return (
     <section id="visit" className="p-[clamp(8px,1vw,16px)] pt-0">
       <div className="rounded-panel grid overflow-hidden bg-dt-red text-dt-cream desk:grid-cols-2">
-        <div className="px-page py-[clamp(44px,5vw,80px)]">
-          <h2 className="text-section">{section.title || t.home.visit.title}</h2>
-          <ul className="mt-9 flex flex-col gap-6">
+        <div className="px-page py-[clamp(44px,3.4vw,52px)]">
+          <h2 className="text-section">
+            {section.title || t.home.visit.title}
+          </h2>
+          <ul className="mt-9 flex flex-col gap-6 desk:mt-6 desk:gap-4">
             {visitFacts(props).map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex gap-3.5">
                 <Icon size={23} aria-hidden className="shrink-0" />
@@ -75,7 +77,7 @@ export default function Visit(props: VisitProps) {
               </li>
             ))}
           </ul>
-          <div className="mt-9 flex flex-wrap gap-3">
+          <div className="mt-9 flex flex-wrap desk:mt-7 gap-3">
             <a href={settings.mapsUrl} className={pill("cream")}>
               {t.home.visit.directions}
               <MapPin size={19} aria-hidden />
@@ -89,7 +91,7 @@ export default function Visit(props: VisitProps) {
             </a>
           </div>
         </div>
-        <div className="relative min-h-[clamp(400px,42vw,620px)]">
+        <div className="relative min-h-[400px] desk:min-h-[clamp(320px,29vw,420px)]">
           <Image
             src={image ? urlFor(image).width(1300).url() : cafeNight}
             alt={image?.alt || t.home.visit.imageAlt}

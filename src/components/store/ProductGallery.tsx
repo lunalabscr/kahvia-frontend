@@ -32,7 +32,7 @@ export default function ProductGallery({
   return (
     <>
       <div
-        className={`rounded-panel relative h-[clamp(380px,47vw,720px)] overflow-hidden ${isStone ? "bg-dt-stone" : "bg-dt-cream"}`}
+        className={`rounded-panel relative h-[clamp(380px,33vw,480px)] overflow-hidden ${isStone ? "bg-dt-stone" : "bg-dt-cream"}`}
       >
         {!photo && (
           <span className="flex size-full items-center justify-center">
@@ -50,7 +50,7 @@ export default function ProductGallery({
             className={
               photo.fit === "cover"
                 ? "object-cover"
-                : `object-contain p-[clamp(24px,4vw,60px)] ${isStone ? "mix-blend-multiply" : "drop-shadow-[0_18px_20px_rgba(65,5,5,0.25)]"}`
+                : `object-contain p-[clamp(24px,2.6vw,40px)] ${isStone ? "mix-blend-multiply" : "drop-shadow-[0_18px_20px_rgba(65,5,5,0.25)]"}`
             }
           />
         )}
@@ -61,7 +61,10 @@ export default function ProductGallery({
             <button
               key={index}
               type="button"
-              aria-label={t.product.photo.replace("{number}", String(index + 1))}
+              aria-label={t.product.photo.replace(
+                "{number}",
+                String(index + 1),
+              )}
               aria-pressed={index === selected}
               onClick={() => setSelected(index)}
               className="relative size-[84px] overflow-hidden rounded-[20px] border-3 border-transparent bg-dt-stone aria-pressed:border-dt-red"

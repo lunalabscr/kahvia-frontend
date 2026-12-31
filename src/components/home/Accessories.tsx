@@ -22,7 +22,7 @@ function AccessoryCard({ item }: { item: MarketItem }) {
         href={`/${language}/equipment/${item.slug.current}`}
         tabIndex={-1}
         aria-hidden
-        className="block h-[190px] rounded-[28px] desk:h-[clamp(230px,22vw,340px)] desk:bg-dt-stone desk:p-[22px]"
+        className="block h-[190px] rounded-[28px] desk:h-[clamp(190px,16vw,230px)] desk:bg-dt-stone desk:p-[22px]"
       >
         <span className="relative block h-full">
           {image && (
@@ -36,7 +36,7 @@ function AccessoryCard({ item }: { item: MarketItem }) {
           )}
         </span>
       </Link>
-      <h3 className="mt-[18px] text-[clamp(18px,1.5vw,22px)] leading-[1.3] font-bold">
+      <h3 className="mt-[18px] text-[clamp(18px,1.4vw,19px)] leading-[1.3] font-bold">
         <Link href={`/${language}/equipment/${item.slug.current}`}>
           {item.name}
         </Link>
@@ -94,7 +94,7 @@ export default function Accessories({
           }}
         />
       </div>
-      <div className="rail px-page mt-[clamp(24px,2.8vw,44px)] desk:grid desk:grid-cols-4">
+      <div className="rail px-page mt-[clamp(24px,2.2vw,34px)] desk:grid desk:grid-cols-4">
         {items.map((item) => (
           <AccessoryCard key={item._id} item={item} />
         ))}

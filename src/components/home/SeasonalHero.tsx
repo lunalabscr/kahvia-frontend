@@ -54,13 +54,13 @@ export default function SeasonalHero(props: SeasonalHeroProps) {
   const note = seasonNote(props);
 
   return (
-    <div className="grid desk:min-h-[clamp(520px,45vw,760px)] desk:grid-cols-[minmax(0,1fr)_clamp(250px,27vw,440px)] desk:grid-rows-[1fr_auto_auto_1fr] desk:gap-x-[clamp(24px,3vw,56px)] desk:px-[clamp(20px,4vw,64px)]">
+    <div className="grid desk:min-h-[clamp(400px,33vw,520px)] desk:grid-cols-[minmax(0,1fr)_clamp(210px,20vw,320px)] desk:grid-rows-[1fr_auto_auto_1fr] desk:gap-x-[clamp(24px,3vw,56px)] desk:px-[max(clamp(20px,4vw,64px),(100vw-1160px)/2)]">
       <div className="px-5 pt-1.5 desk:row-start-2 desk:p-0">
-        <p className="mb-3.5 text-[clamp(17px,1.5vw,21px)] font-bold">
+        <p className="mb-3.5 text-[clamp(17px,1.4vw,19px)] font-bold">
           {season.label || t.season[status].label}
         </p>
         <h1
-          className="font-brush text-[calc(20vw*var(--fit))] leading-[0.94] desk:text-[calc(clamp(84px,11.2vw,184px)*var(--fit))]"
+          className="font-brush text-[calc(20vw*var(--fit))] leading-[0.94] desk:text-[calc(clamp(68px,7.8vw,124px)*var(--fit))]"
           style={{ "--fit": heroScale(lines) } as React.CSSProperties}
         >
           {lines.map((line) => (
@@ -79,7 +79,7 @@ export default function SeasonalHero(props: SeasonalHeroProps) {
             alt={coffee.name}
             fill
             priority
-            sizes="(min-width: 860px) 27vw, 56vw"
+            sizes="(min-width: 860px) 20vw, 56vw"
             className={
               coffee.cutoutImage
                 ? "object-contain object-bottom"
@@ -95,8 +95,8 @@ export default function SeasonalHero(props: SeasonalHeroProps) {
           className="rise mx-auto my-8 w-[58%] desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:my-0 desk:w-full desk:self-center"
         />
       )}
-      <div className="bg-dt-blush px-5 pt-7 pb-8 text-dt-espresso desk:row-start-3 desk:bg-transparent desk:p-0 desk:pt-[clamp(30px,2.8vw,44px)] desk:text-dt-cream">
-        <p className="max-w-[27em] text-[clamp(18px,1.5vw,21px)] leading-normal">
+      <div className="bg-dt-blush px-5 pt-7 pb-8 text-dt-espresso desk:row-start-3 desk:bg-transparent desk:px-0 desk:pb-9 desk:pt-[clamp(20px,1.8vw,30px)] desk:text-dt-cream">
+        <p className="max-w-[27em] text-[clamp(18px,1.4vw,19px)] leading-normal">
           {season.text || t.season[status].text}
         </p>
         <TastingNotes
@@ -113,7 +113,7 @@ export default function SeasonalHero(props: SeasonalHeroProps) {
             <ArrowRight size={19} aria-hidden />
           </Link>
           {note && (
-            <strong className="text-[clamp(21px,1.8vw,26px)]">{note}</strong>
+            <strong className="text-[clamp(21px,1.6vw,23px)]">{note}</strong>
           )}
         </div>
       </div>

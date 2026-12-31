@@ -12,10 +12,10 @@ interface PageHeaderProps {
 export default function PageHeader({ title, subtitle, art }: PageHeaderProps) {
   return (
     <SiteHeader>
-      <div className="px-page relative pt-[clamp(8px,1.4vw,24px)] pb-[clamp(36px,4.4vw,68px)]">
+      <div className="px-page relative pt-[clamp(8px,1vw,16px)] pb-[clamp(36px,3vw,48px)]">
         <h1 className="text-page">{title}</h1>
         {subtitle && (
-          <p className="mt-[18px] max-w-[11.5em] text-[clamp(18px,1.7vw,24px)] leading-snug desk:max-w-[32em]">
+          <p className="mt-[18px] desk:mt-3 max-w-[11.5em] text-[clamp(18px,1.4vw,21px)] leading-snug desk:max-w-[32em]">
             {subtitle}
           </p>
         )}

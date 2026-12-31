@@ -58,11 +58,11 @@ export default function StoreGrid({ items }: { items: MarketItem[] }) {
           ))}
         </div>
       </div>
-      <div className="px-page pt-5 pb-[clamp(64px,8vw,120px)]">
+      <div className="px-page pt-5 pb-[clamp(64px,5vw,84px)]">
         {visible.length === 0 ? (
           <p className="text-[18px]">{t.market.empty}</p>
         ) : (
-          <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-3.5 gap-y-[34px] desk:grid-cols-[repeat(auto-fill,minmax(300px,1fr))] desk:gap-x-[clamp(16px,1.8vw,28px)] desk:gap-y-[clamp(44px,4.4vw,68px)]">
+          <div className="grid grid-flow-dense grid-cols-[repeat(auto-fill,minmax(150px,1fr))] gap-x-3.5 gap-y-[34px] desk:grid-cols-[repeat(auto-fill,minmax(240px,1fr))] desk:gap-x-[clamp(16px,1.8vw,28px)] desk:gap-y-[clamp(36px,3vw,44px)]">
             {visible.map((item) =>
               item._type === "kit" ? (
                 <KitBanner key={item._id} item={item} />

@@ -26,9 +26,9 @@ export default function About({ section, language, t }: AboutProps) {
   return (
     <section
       id="about"
-      className="px-page pt-section pb-section flex flex-wrap items-center gap-x-[clamp(28px,5vw,84px)] gap-y-9 bg-dt-cream"
+      className="px-page pt-section pb-section flex flex-wrap items-center gap-x-[clamp(28px,4vw,60px)] gap-y-9 bg-dt-cream"
     >
-      <div className="relative aspect-[1.3] min-w-0 flex-[1.15_1_400px] overflow-hidden rounded-[32px] max-desk:flex-[1_1_100%]">
+      <div className="relative aspect-[1.3] desk:aspect-[1.65] min-w-0 flex-[1.15_1_400px] overflow-hidden rounded-[32px] max-desk:flex-[1_1_100%]">
         <Image
           src={image ? urlFor(image).width(1500).url() : team}
           alt={image?.alt || t.home.about.imageAlt}
@@ -41,18 +41,18 @@ export default function About({ section, language, t }: AboutProps) {
         <figure>
           <div
             aria-hidden
-            className="h-14 font-titan text-[94px] leading-[0.8] text-dt-red"
+            className="h-14 font-titan text-[94px] desk:h-11 desk:text-[72px] leading-[0.8] text-dt-red"
           >
             “
           </div>
-          <blockquote className="font-titan text-[clamp(27px,2.73vw,42px)] leading-[1.12] text-balance text-dt-red">
+          <blockquote className="font-titan text-[clamp(27px,2.2vw,34px)] leading-[1.12] text-balance text-dt-red">
             {section.quote || t.home.about.quote}
           </blockquote>
           <figcaption className="mt-4 text-[17px] font-bold">
             Dos Tazas
           </figcaption>
         </figure>
-        <p className="mt-6 max-w-[28em] border-t-2 border-dt-espresso pt-6 text-[18px] leading-[1.55]">
+        <p className="mt-6 max-w-[28em] desk:mt-5 desk:pt-5 border-t-2 border-dt-espresso pt-6 text-[18px] leading-[1.55]">
           {section.text || t.home.about.text}
         </p>
         <Link

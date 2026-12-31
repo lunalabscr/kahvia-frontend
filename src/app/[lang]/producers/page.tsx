@@ -49,7 +49,7 @@ export default async function ProducersPage({ params }: Props) {
   return (
     <>
       <PageHeader title={t.producers.title} subtitle={t.producers.subtitle} />
-      <div className="px-page pb-section grid gap-[clamp(12px,1.6vw,24px)] pt-6 desk:grid-cols-2">
+      <div className="px-page pb-section grid gap-[clamp(12px,1.6vw,24px)] pt-6 desk:grid-cols-[repeat(auto-fill,minmax(320px,1fr))]">
         {producers.length === 0 && (
           <p className="text-[18px]">{t.producers.notFound}</p>
         )}

@@ -20,7 +20,7 @@ export default function Producers({
 
   return (
     <section id="producers" className="pt-section bg-dt-cream pb-px">
-      <div className="px-page pb-[clamp(26px,2.8vw,44px)]">
+      <div className="px-page pb-[clamp(26px,2.2vw,34px)]">
         <SectionHeading
           title={section.title || t.producers.title}
           subtitle={section.subtitle || t.producers.subtitle}

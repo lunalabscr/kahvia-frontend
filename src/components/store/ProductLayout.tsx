@@ -2,10 +2,7 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import {
-  PortableText,
-  type PortableTextBlock,
-} from "@portabletext/react";
+import { PortableText, type PortableTextBlock } from "@portabletext/react";
 import { ArrowLeft, MessageCircle, ShoppingBag } from "lucide-react";
 import SiteHeader from "@/components/SiteHeader";
 import RelatedItems from "@/components/store/RelatedItems";
@@ -66,8 +63,10 @@ export default function ProductLayout({
           {t.product.back}
         </Link>
       </div>
-      <article className="px-page grid items-start gap-[clamp(28px,4.4vw,72px)] pt-2 desk:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0 desk:sticky desk:top-[calc(var(--header)+20px)]">{gallery}</div>
+      <article className="px-page grid items-start gap-[clamp(28px,4vw,56px)] pt-2 desk:grid-cols-[0.9fr_1fr]">
+        <div className="min-w-0 desk:sticky desk:top-[calc(var(--header)+20px)]">
+          {gallery}
+        </div>
         <div className="min-w-0">
           <h1 className="text-section">{name}</h1>
           {byline && (
@@ -82,7 +81,7 @@ export default function ProductLayout({
           />
           <strong
             aria-live="polite"
-            className="mt-5 block text-[clamp(30px,2.8vw,42px)] leading-[1.1] tracking-tight"
+            className="mt-5 block text-[clamp(30px,2.3vw,32px)] leading-[1.1] tracking-tight"
           >
             {formattedPrice}
           </strong>

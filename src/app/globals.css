@@ -43,16 +43,17 @@ button:not(:disabled) {
   cursor: pointer;
 }
 
+/* The content stops growing at 1160px, so wide screens get margins, not bigger cards. */
 @utility px-page {
-  padding-inline: clamp(20px, 4vw, 64px);
+  padding-inline: max(clamp(20px, 4vw, 64px), (100vw - 1160px) / 2);
 }
 
 @utility pt-section {
-  padding-top: clamp(60px, 6.6vw, 104px);
+  padding-top: clamp(60px, 4.6vw, 76px);
 }
 
 @utility pb-section {
-  padding-bottom: clamp(60px, 6.6vw, 104px);
+  padding-bottom: clamp(60px, 4.6vw, 76px);
 }
 
 @utility p-frame {
@@ -65,13 +66,13 @@ button:not(:disabled) {
 
 @utility text-section {
   font-family: var(--font-titan);
-  font-size: clamp(33px, 3.75vw, 58px);
+  font-size: clamp(33px, 2.9vw, 44px);
   line-height: 1.04;
 }
 
 @utility text-page {
   font-family: var(--font-titan);
-  font-size: clamp(min(50px, 12.4vw), 6.7vw, 109px);
+  font-size: clamp(min(50px, 12.4vw), 4.6vw, 72px);
   line-height: 1.04;
 }
 

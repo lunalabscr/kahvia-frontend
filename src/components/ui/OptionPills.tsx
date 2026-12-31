@@ -26,7 +26,7 @@ export default function OptionPills<Value extends string>({
             type="button"
             aria-pressed={option.value === selected}
             onClick={() => onSelect(option.value)}
-            className="min-h-12 rounded-full border-2 border-dt-espresso px-[17px] font-bold whitespace-nowrap text-dt-espresso aria-pressed:bg-dt-espresso aria-pressed:text-dt-cream"
+            className="min-h-12 desk:min-h-[42px] rounded-full border-2 border-dt-espresso px-[17px] font-bold whitespace-nowrap text-dt-espresso aria-pressed:bg-dt-espresso aria-pressed:text-dt-cream"
           >
             {option.label}
           </button>

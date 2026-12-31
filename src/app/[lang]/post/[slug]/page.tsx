@@ -98,8 +98,8 @@ export default async function PostPage({ params }: Props) {
   return (
     <>
       <SiteHeader />
-      <article className="mx-auto max-w-[860px] px-5 pt-[clamp(28px,4vw,60px)]">
-        <h1 className="text-[clamp(30px,3.9vw,56px)] leading-[1.12] font-bold text-balance">
+      <article className="mx-auto max-w-[760px] px-5 pt-[clamp(28px,2.6vw,40px)]">
+        <h1 className="text-[clamp(30px,3vw,42px)] leading-[1.12] font-bold text-balance">
           {post.title}
         </h1>
         <p className="mt-4 text-[17px] text-dt-wine">
@@ -116,7 +116,7 @@ export default async function PostPage({ params }: Props) {
               alt=""
               fill
               priority
-              sizes="(min-width: 860px) 820px, 100vw"
+              sizes="(min-width: 860px) 720px, 100vw"
               className="object-cover"
             />
           </div>
