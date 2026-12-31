@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -50,10 +50,34 @@ function CartLink() {
   );
 }
 
-/** The red panel with the logo and navigation. A page's hero goes inside it. */
-export default function SiteHeader({ children }: { children?: ReactNode }) {
+function useIsScrolled(): boolean {
+  const [isScrolled, setIsScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setIsScrolled(window.scrollY > 24);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return isScrolled;
+}
+
+interface SiteHeaderProps {
+  children?: ReactNode;
+  /** Color around the panel. */
+  frameClassName?: string;
+}
+
+/**
+ * The red panel with the logo and navigation, which follow the page as a compact
+ * bar. A page's hero goes inside the panel.
+ */
+export default function SiteHeader({
+  children,
+  frameClassName = "",
+}: SiteHeaderProps) {
   const { t, language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
+  const isScrolled = useIsScrolled();
   const section = usePathname().split("/")[2] ?? "";
   const currentSection = SECTION_OF[section] ?? section;
 
@@ -70,48 +94,70 @@ export default function SiteHeader({ children }: { children?: ReactNode }) {
   ));
 
   return (
-    <section className="m-frame rounded-panel overflow-hidden bg-dt-red text-dt-cream">
-      <header className="px-page relative z-10 flex h-[100px] items-center justify-between gap-5">
-        <Link href={`/${language}`} aria-label={t.nav.home}>
-          <Image src={logo} alt="Dos Tazas" className="h-[68px] w-auto" priority />
-        </Link>
-        <nav
-          aria-label={t.nav.main}
-          className="hidden gap-[clamp(18px,2.4vw,36px)] text-[15px] desk:flex"
+    <>
+      {/* No height of its own, so the panel starts at the top of the page. */}
+      <div className="sticky top-(--frame) z-40 h-0 px-(--frame)">
+        <div
+          className={`rounded-panel bg-dt-red text-dt-cream transition-shadow duration-200 ${isScrolled ? "shadow-lg shadow-dt-espresso/25" : ""}`}
         >
-          {links}
-        </nav>
-        <div className="flex items-center gap-1.5">
-          <button
-            type="button"
-            onClick={() => setLanguage(language === "es" ? "en" : "es")}
-            aria-label={t.nav.switchLanguage}
-            className="h-11 min-w-11 text-[15px] font-bold"
+          <header
+            className={`px-page flex items-center justify-between gap-5 transition-[height] duration-200 ${isScrolled ? "h-[72px]" : "h-[100px]"}`}
           >
-            {t.nav.switchLanguageShort}
-          </button>
-          <CartLink />
-          <button
-            type="button"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-expanded={isOpen}
-            aria-controls="mobile-nav"
-            aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
-            className="flex size-12 items-center justify-center rounded-full bg-dt-espresso desk:hidden"
+            <Link href={`/${language}`} aria-label={t.nav.home}>
+              <Image
+                src={logo}
+                alt="Dos Tazas"
+                className={`w-auto transition-[height] duration-200 ${isScrolled ? "h-[50px]" : "h-[68px]"}`}
+                priority
+              />
+            </Link>
+            <nav
+              aria-label={t.nav.main}
+              className="hidden gap-[clamp(18px,2.4vw,36px)] text-[15px] desk:flex"
+            >
+              {links}
+            </nav>
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setLanguage(language === "es" ? "en" : "es")}
+                aria-label={t.nav.switchLanguage}
+                className="h-11 min-w-11 text-[15px] font-bold"
+              >
+                {t.nav.switchLanguageShort}
+              </button>
+              <CartLink />
+              <button
+                type="button"
+                onClick={() => setIsOpen(!isOpen)}
+                aria-expanded={isOpen}
+                aria-controls="mobile-nav"
+                aria-label={isOpen ? t.nav.closeMenu : t.nav.openMenu}
+                className="flex size-12 items-center justify-center rounded-full bg-dt-espresso desk:hidden"
+              >
+                {isOpen ? (
+                  <X size={20} aria-hidden />
+                ) : (
+                  <Menu size={20} aria-hidden />
+                )}
+              </button>
+            </div>
+          </header>
+          <nav
+            id="mobile-nav"
+            aria-label={t.nav.main}
+            hidden={!isOpen}
+            className="px-page max-h-[calc(100dvh-120px)] overflow-y-auto pb-7 text-[22px] desk:hidden"
           >
-            {isOpen ? <X size={20} aria-hidden /> : <Menu size={20} aria-hidden />}
-          </button>
+            <div className="flex flex-col items-start gap-1">{links}</div>
+          </nav>
         </div>
-      </header>
-      <nav
-        id="mobile-nav"
-        aria-label={t.nav.main}
-        hidden={!isOpen}
-        className="px-page pb-7 text-[22px] desk:hidden"
-      >
-        <div className="flex flex-col items-start gap-1">{links}</div>
-      </nav>
-      {children}
-    </section>
+      </div>
+      <div className={`p-frame ${frameClassName}`}>
+        <section className="rounded-panel overflow-hidden bg-dt-red pt-[100px] text-dt-cream">
+          {children}
+        </section>
+      </div>
+    </>
   );
 }

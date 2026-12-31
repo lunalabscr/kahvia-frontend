@@ -125,7 +125,7 @@ function CategoryNav({
   return (
     <nav
       aria-label={text.categoriesLabel}
-      className="sticky top-0 z-30 -mx-4 mb-8 bg-white/95 px-4 py-3 backdrop-blur-md"
+      className="sticky top-(--header) z-30 -mx-4 mb-8 bg-white/95 px-4 py-3 backdrop-blur-md"
     >
       <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center">
         {cafeteriaMenuCategories.map((category) => (

@@ -18,6 +18,12 @@
   --breakpoint-desk: 860px;
 }
 
+/* The frame around the red panel, and the space the header takes while scrolling. */
+:root {
+  --frame: clamp(8px, 1vw, 16px);
+  --header: calc(var(--frame) + 72px);
+}
+
 body {
   color: var(--color-dt-espresso);
   background: #ffffff;
@@ -25,6 +31,7 @@ body {
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: var(--header);
 }
 
 :where(a, button):focus-visible {
@@ -48,8 +55,8 @@ button:not(:disabled) {
   padding-bottom: clamp(60px, 6.6vw, 104px);
 }
 
-@utility m-frame {
-  margin: clamp(8px, 1vw, 16px);
+@utility p-frame {
+  padding: var(--frame);
 }
 
 @utility rounded-panel {

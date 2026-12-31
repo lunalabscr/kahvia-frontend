@@ -67,7 +67,7 @@ export default function ProductLayout({
         </Link>
       </div>
       <article className="px-page grid items-start gap-[clamp(28px,4.4vw,72px)] pt-2 desk:grid-cols-[1.1fr_1fr]">
-        <div className="min-w-0 desk:sticky desk:top-5">{gallery}</div>
+        <div className="min-w-0 desk:sticky desk:top-[calc(var(--header)+20px)]">{gallery}</div>
         <div className="min-w-0">
           <h1 className="text-section">{name}</h1>
           {byline && (

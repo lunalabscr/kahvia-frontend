@@ -126,7 +126,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <SiteHeader>
+      <SiteHeader frameClassName="bg-dt-cream">
         {data.season ? (
           <SeasonalHero season={data.season} language={lang} t={t} />
         ) : (

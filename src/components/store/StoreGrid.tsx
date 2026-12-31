@@ -38,7 +38,7 @@ export default function StoreGrid({ items }: { items: MarketItem[] }) {
 
   return (
     <>
-      <div className="sticky top-0 z-20 bg-white py-3">
+      <div className="sticky top-(--header) z-20 bg-white py-3">
         <div
           role="group"
           aria-label={t.market.filterLabel}
