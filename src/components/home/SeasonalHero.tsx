@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import twoCups from "@/assets/images/home/two-cups.svg";
 import TastingNotes from "@/components/ui/TastingNotes";
 import { pill } from "@/components/ui/pill";
 import type { Language, Translation } from "@/i18n/translations";
@@ -69,7 +70,7 @@ export default function SeasonalHero(props: SeasonalHeroProps) {
           ))}
         </h1>
       </div>
-      {picture && (
+      {picture ? (
         <div
           className={`rise relative mx-auto mt-[18px] h-[106vw] max-h-[560px] w-[56%] desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 desk:h-auto desk:max-h-none desk:w-full ${coffee.cutoutImage ? "" : "mb-6 desk:mb-0"}`}
         >
@@ -86,6 +87,13 @@ export default function SeasonalHero(props: SeasonalHeroProps) {
             }
           />
         </div>
+      ) : (
+        <Image
+          src={twoCups}
+          alt=""
+          priority
+          className="rise mx-auto my-8 w-[58%] desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:my-0 desk:w-full desk:self-center"
+        />
       )}
       <div className="bg-dt-blush px-5 pt-7 pb-8 text-dt-espresso desk:row-start-3 desk:bg-transparent desk:p-0 desk:pt-[clamp(30px,2.8vw,44px)] desk:text-dt-cream">
         <p className="max-w-[27em] text-[clamp(18px,1.5vw,21px)] leading-normal">
