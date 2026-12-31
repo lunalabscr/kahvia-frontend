@@ -102,7 +102,7 @@ export default function StoreCard({ item }: { item: MarketItem }) {
       <Link
         href={itemHref(item, language)}
         aria-label={t.market.view.replace("{name}", item.name)}
-        className={`group rounded-panel relative block h-[200px] overflow-hidden p-4 desk:h-[clamp(210px,18vw,250px)] desk:p-5 ${background}`}
+        className={`group rounded-panel relative block h-[200px] overflow-hidden p-4 desk:h-[clamp(200px,16vw,230px)] desk:p-5 ${background}`}
       >
         {item.isSeasonal && (
           <span className="absolute top-2.5 left-2.5 z-10 rounded-full bg-dt-red px-[13px] py-[7px] text-sm font-bold text-white desk:top-[18px] desk:left-[18px]">
