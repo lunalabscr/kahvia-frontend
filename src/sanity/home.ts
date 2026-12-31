@@ -9,11 +9,14 @@ import type {
   ShopSettings,
 } from "@/interfaces/home";
 import type { MarketItem } from "@/interfaces/market";
-import type { PointOfSale } from "@/interfaces/pos";
 import type { Product } from "@/interfaces/product";
 import { client } from "@/sanity/client";
 import { COFFEE_FIELDS, MARKET_FIELDS, SEASON_QUERY } from "@/sanity/queries";
-import { applySeason, currentSeason, type SeasonDocument } from "@/sanity/season";
+import {
+  applySeason,
+  currentSeason,
+  type SeasonDocument,
+} from "@/sanity/season";
 import {
   SETTINGS_QUERY,
   withDefaults,
@@ -53,9 +56,7 @@ const HOME_QUERY = `{
   "producers": *[_type == "producer" && language == $lang && defined(slug.current)]
     | order(name asc){_id, name, slug, location, mainImage},
   "posts": *[_type == "post" && language == $lang && defined(slug.current)]
-    | order(publishedAt desc)[0...3]{_id, title, slug, image},
-  "resellers": *[_type == "pointOfSale" && language == $lang && type != "coffee-shop"]
-    | order(name asc){_id, name, address, city}
+    | order(publishedAt desc)[0...3]{_id, title, slug, image}
 }`;
 
 interface HomeDocument {
@@ -67,7 +68,6 @@ interface HomeDocument {
   accessories: MarketItem[];
   producers: ProducerSummary[];
   posts: PostSummary[];
-  resellers: Pick<PointOfSale, "_id" | "name" | "address" | "city">[];
 }
 
 export interface HomeData extends Omit<

@@ -119,7 +119,6 @@ export default function ProductLayout({
           </div>
           <ShippingInfo
             settings={settings}
-            language={language}
             t={t}
             showRoast={showRoast}
             className="mt-[30px] flex flex-col gap-4"

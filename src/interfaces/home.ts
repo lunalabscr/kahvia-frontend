@@ -20,10 +20,8 @@ export interface ShopSettings {
   mapsUrl: string;
   mainHours: string;
   otherHours: string;
-  expressZones: string[];
+  shippingDetail: string;
   roastDay?: string;
-  expressCost?: string;
-  nationalShipping?: string;
 }
 
 export interface ProducerSummary {

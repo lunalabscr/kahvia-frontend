@@ -82,7 +82,6 @@ function Section({
         >
           <ShippingInfo
             settings={data.settings}
-            language={language}
             t={t}
             className="flex flex-wrap *:flex-[1_1_260px] gap-x-9 gap-y-5 border-y-2 border-dt-espresso py-[26px]"
           />
@@ -114,7 +113,6 @@ function Section({
         <Visit
           {...shared}
           settings={data.settings}
-          resellers={data.resellers}
         />
       );
   }

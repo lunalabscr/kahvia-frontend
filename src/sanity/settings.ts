@@ -10,7 +10,7 @@ const DEFAULTS: Record<Language, ShopSettings> = {
     mapsUrl: "https://maps.app.goo.gl/vixSpavFbxtCo5xL7",
     mainHours: "Lunes a viernes, 10 AM a 6 PM",
     otherHours: "Sábado de 8 AM a 4 PM. Domingo cerrado.",
-    expressZones: ["Santa Clara", "Florencia", "Ciudad Quesada"],
+    shippingDetail: "Coordinamos la entrega por WhatsApp.",
   },
   en: {
     place: "Plaza Ficus, Florencia",
@@ -18,7 +18,7 @@ const DEFAULTS: Record<Language, ShopSettings> = {
     mapsUrl: "https://maps.app.goo.gl/vixSpavFbxtCo5xL7",
     mainHours: "Monday to Friday, 10 AM to 6 PM",
     otherHours: "Saturday 8 AM to 4 PM. Closed on Sunday.",
-    expressZones: ["Santa Clara", "Florencia", "Ciudad Quesada"],
+    shippingDetail: "We arrange delivery over WhatsApp.",
   },
 };
 
@@ -28,7 +28,7 @@ export type SettingsDocument = {
 
 export const SETTINGS_QUERY = `*[_type == "shopSettings" && _id == "shopSettings-" + $lang][0]{
   place, region, mapsUrl, mainHours, otherHours,
-  roastDay, expressZones, expressCost, nationalShipping
+  roastDay, shippingDetail
 }`;
 
 export function withDefaults(

@@ -71,8 +71,6 @@ export const translations = {
       },
       visit: {
         title: "Visit us",
-        express: "Delivery",
-        alsoAt: "Also at {name}",
         directions: "Get directions",
         imageAlt: "The Dos Tazas café in Plaza Ficus at nightfall",
       },
@@ -168,8 +166,7 @@ export const translations = {
       smallBatches: "We roast in small batches",
       fresh: "So it reaches you fresh.",
       freshSmallBatches: "In small batches, so it reaches you fresh.",
-      express: "Local delivery",
-      national: "Rest of the country",
+      national: "Shipping across Costa Rica",
     },
     contact: {
       whatsappBaseMessage: "Hi! I would like to know more about your coffee.",
@@ -349,8 +346,6 @@ export const translations = {
       },
       visit: {
         title: "Visitanos",
-        express: "Express",
-        alsoAt: "También en {name}",
         directions: "Cómo llegar",
         imageAlt: "La cafetería de Dos Tazas en Plaza Ficus al anochecer",
       },
@@ -446,8 +441,7 @@ export const translations = {
       smallBatches: "Tostamos en lotes pequeños",
       fresh: "Para que te llegue fresco.",
       freshSmallBatches: "En lotes pequeños, para que te llegue fresco.",
-      express: "Express en la zona",
-      national: "Al resto del país",
+      national: "Envíos a todo Costa Rica",
     },
     contact: {
       whatsappBaseMessage: "¡Hola! Quiero saber más sobre el café de Dos Tazas.",

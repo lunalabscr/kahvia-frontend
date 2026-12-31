@@ -1,4 +1,4 @@
-import {defineArrayMember, defineField, defineType} from 'sanity'
+import {defineField, defineType} from 'sanity'
 
 export const shopSettingsType = defineType({
   name: 'shopSettings',
@@ -39,25 +39,12 @@ export const shopSettingsType = defineType({
       description: 'Por ejemplo: martes. Si queda vacío, no se menciona el día.',
     }),
     defineField({
-      name: 'expressZones',
-      title: 'Zonas de express',
-      type: 'array',
-      group: 'shipping',
-      of: [defineArrayMember({type: 'string'})],
-    }),
-    defineField({
-      name: 'expressCost',
-      title: 'Costo del express',
+      name: 'shippingDetail',
+      title: 'Detalle del envío',
       type: 'string',
       group: 'shipping',
-      description: 'Como querés que se lea. Si queda vacío, no se muestra.',
-    }),
-    defineField({
-      name: 'nationalShipping',
-      title: 'Envío al resto del país',
-      type: 'string',
-      group: 'shipping',
-      description: 'Cómo y cuánto cuesta. Si queda vacío, no se muestra.',
+      description:
+        'Se lee debajo de "Envíos a todo Costa Rica". Por ejemplo: Por Correos, desde ₡2 500.',
     }),
   ],
   preview: {prepare: () => ({title: 'Horario y envíos'})},

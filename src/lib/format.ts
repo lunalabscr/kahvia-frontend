@@ -26,8 +26,3 @@ export function formatPrice(amount: number, language: Language): string {
   }
   return formatter.format(amount);
 }
-
-/** "Santa Clara, Florencia y Ciudad Quesada" */
-export function joinList(items: string[], language: Language): string {
-  return new Intl.ListFormat(language, { type: "conjunction" }).format(items);
-}

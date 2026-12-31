@@ -1,26 +1,21 @@
 import Image from "next/image";
 import {
-  Bike,
   Clock,
   MapPin,
   MessageCircle,
-  ShoppingBag,
+  Truck,
   type LucideIcon,
 } from "lucide-react";
 import cafeNight from "@/assets/images/home/cafe-night.webp";
 import { pill } from "@/components/ui/pill";
-import type { Language, Translation } from "@/i18n/translations";
+import type { Translation } from "@/i18n/translations";
 import type { HomeSection, ShopSettings } from "@/interfaces/home";
-import { joinList } from "@/lib/format";
 import { whatsappUrl } from "@/lib/whatsapp";
-import type { HomeData } from "@/sanity/home";
 import { urlFor } from "@/sanity/image";
 
 interface VisitProps {
   section: HomeSection;
   settings: ShopSettings;
-  resellers: HomeData["resellers"];
-  language: Language;
   t: Translation;
 }
 
@@ -30,24 +25,15 @@ interface Fact {
   text: string;
 }
 
-function visitFacts({ settings, resellers, language, t }: VisitProps): Fact[] {
+function visitFacts({ settings, t }: VisitProps): Fact[] {
   return [
     { icon: MapPin, title: settings.place, text: settings.region },
     { icon: Clock, title: settings.mainHours, text: settings.otherHours },
     {
-      icon: Bike,
-      title: t.home.visit.express,
-      text: joinList(settings.expressZones, language),
+      icon: Truck,
+      title: t.shipping.national,
+      text: settings.shippingDetail,
     },
-    ...resellers.map(({ name, address, city }) => ({
-      icon: ShoppingBag,
-      // They are stored as "Dos Tazas: El Pueblo".
-      title: t.home.visit.alsoAt.replace(
-        "{name}",
-        name.replace(/^Dos Tazas:\s*/, ""),
-      ),
-      text: address ?? city,
-    })),
   ];
 }
 
