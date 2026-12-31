@@ -9,6 +9,7 @@ import { pill } from "@/components/ui/pill";
 import type { Language, Translation } from "@/i18n/translations";
 import type { HomeHero } from "@/interfaces/home";
 import { heroLines, heroScale } from "@/lib/hero-title";
+import { drawingUrl } from "@/sanity/drawing";
 import { urlFor } from "@/sanity/image";
 
 interface DefaultHeroProps {
@@ -19,7 +20,7 @@ interface DefaultHeroProps {
 }
 
 /** Opens the page when there is no seasonal coffee. */
-export default function DefaultHero({
+export default async function DefaultHero({
   hero,
   mapsUrl,
   language,
@@ -30,7 +31,9 @@ export default function DefaultHero({
   const variant = hero.variant ?? (hero.image ? "drawing" : "photo");
   const isDrawing = variant === "drawing";
   const picture = isDrawing ? hero.image : hero.photo;
-  const pictureUrl = picture ? urlFor(picture).width(1400).url() : undefined;
+  const pictureUrl =
+    picture &&
+    (isDrawing ? await drawingUrl(picture) : urlFor(picture).width(1400).url());
 
   const text = hero.text || t.home.hero.text;
   const title = (
@@ -49,7 +52,7 @@ export default function DefaultHero({
     <div className="mt-4 flex flex-wrap gap-2 desk:mt-6 desk:gap-3">
       <Link
         href={`/${language}/market`}
-        className={`${pill("red")} max-desk:gap-2 max-desk:px-4 max-desk:text-[15px] desk:bg-dt-cream desk:text-dt-espresso`}
+        className={`${pill(isDrawing ? "cream" : "red")} max-desk:gap-2 max-desk:px-4 max-desk:text-[15px] desk:bg-dt-cream desk:text-dt-espresso`}
       >
         {t.home.hero.buy}
         <ShoppingBag size={19} aria-hidden />
@@ -69,7 +72,7 @@ export default function DefaultHero({
       <>
         <BackgroundVideo
           src={hero.video}
-          poster={pictureUrl}
+          poster={pictureUrl ?? undefined}
           className="absolute inset-0 size-full object-cover"
         />
         <div
@@ -95,7 +98,7 @@ export default function DefaultHero({
           {title}
         </div>
         <div
-          className={`relative mt-4 min-h-[22svh] short-phone:min-h-[16svh] w-full grow overflow-hidden desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 ${isDrawing ? "" : "desk:rounded-tl-[clamp(80px,12vw,220px)]"}`}
+          className={`relative min-h-[22svh] short-phone:min-h-[16svh] w-full grow overflow-hidden desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 ${isDrawing ? "mt-1" : "mt-4 desk:rounded-tl-[clamp(80px,12vw,220px)]"}`}
         >
           <Image
             src={pictureUrl ?? (isDrawing ? twoCups : barista)}
@@ -105,12 +108,14 @@ export default function DefaultHero({
             sizes="(min-width: 860px) 50vw, 100vw"
             className={
               isDrawing
-                ? "object-contain p-6 desk:p-14"
+                ? "object-contain px-5 py-1 desk:p-14"
                 : "object-cover object-[50%_35%]"
             }
           />
         </div>
-        <div className="bg-dt-blush px-5 pt-5 pb-[68px] text-dt-espresso desk:row-start-3 desk:bg-transparent desk:pt-[clamp(20px,1.8vw,30px)] desk:pr-8 desk:pb-9 desk:pl-[max(clamp(20px,4vw,64px),(100vw-1160px)/2)] desk:text-dt-cream">
+        <div
+          className={`${isDrawing ? "pt-2" : "bg-dt-blush pt-5 text-dt-espresso"} px-5 pb-[68px] desk:row-start-3 desk:bg-transparent desk:pt-[clamp(20px,1.8vw,30px)] desk:pr-8 desk:pb-9 desk:pl-[max(clamp(20px,4vw,64px),(100vw-1160px)/2)] desk:text-dt-cream`}
+        >
           <p className="max-w-[24em] text-[17px] leading-snug desk:text-[clamp(18px,1.4vw,19px)] desk:leading-normal">
             {text}
           </p>
