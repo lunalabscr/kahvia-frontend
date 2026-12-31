@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MapPin, ShoppingBag } from "lucide-react";
 import barista from "@/assets/images/home/barista-bar.webp";
+import twoCups from "@/assets/images/home/two-cups.svg";
 import BackgroundVideo from "@/components/home/BackgroundVideo";
 import HeroDecorations from "@/components/home/HeroDecorations";
 import { pill } from "@/components/ui/pill";
@@ -25,9 +26,11 @@ export default function DefaultHero({
   t,
 }: DefaultHeroProps) {
   const lines = heroLines(hero.title || t.home.hero.title);
-  const image = hero.image ? urlFor(hero.image).width(1400).url() : barista;
-  // PNGs come without a background, so they sit on the red instead of filling the space.
-  const isCutout = typeof image === "string" && image.includes(".png");
+  // Covers saved before there were variants only have a drawing.
+  const variant = hero.variant ?? (hero.image ? "drawing" : "photo");
+  const isDrawing = variant === "drawing";
+  const picture = isDrawing ? hero.image : hero.photo;
+  const pictureUrl = picture ? urlFor(picture).width(1400).url() : undefined;
 
   const text = hero.text || t.home.hero.text;
   const title = (
@@ -61,12 +64,12 @@ export default function DefaultHero({
     </div>
   );
 
-  if (hero.video) {
+  if (variant === "video" && hero.video) {
     return (
       <>
         <BackgroundVideo
           src={hero.video}
-          poster={isCutout || !hero.image ? undefined : (image as string)}
+          poster={pictureUrl}
           className="absolute inset-0 size-full object-cover"
         />
         <div
@@ -92,16 +95,16 @@ export default function DefaultHero({
           {title}
         </div>
         <div
-          className={`relative mt-4 min-h-[22svh] short-phone:min-h-[16svh] w-full grow overflow-hidden desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 ${isCutout ? "" : "desk:rounded-tl-[clamp(80px,12vw,220px)]"}`}
+          className={`relative mt-4 min-h-[22svh] short-phone:min-h-[16svh] w-full grow overflow-hidden desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 ${isDrawing ? "" : "desk:rounded-tl-[clamp(80px,12vw,220px)]"}`}
         >
           <Image
-            src={image}
-            alt={hero.image?.alt || t.home.hero.imageAlt}
+            src={pictureUrl ?? (isDrawing ? twoCups : barista)}
+            alt={picture?.alt || (isDrawing ? "" : t.home.hero.imageAlt)}
             fill
             priority
             sizes="(min-width: 860px) 50vw, 100vw"
             className={
-              isCutout
+              isDrawing
                 ? "object-contain p-6 desk:p-14"
                 : "object-cover object-[50%_35%]"
             }

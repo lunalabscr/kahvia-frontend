@@ -64,7 +64,10 @@ export interface HomeSection {
 export interface HomeHero {
   title?: string;
   text?: string;
-  image?: PhotoWithAlt;
+  variant?: "video" | "photo" | "drawing";
+  photo?: PhotoWithAlt | null;
+  /** The drawing on the red. */
+  image?: PhotoWithAlt | null;
   /** Address of the background video. */
   video?: string | null;
 }
