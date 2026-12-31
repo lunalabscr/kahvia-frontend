@@ -40,9 +40,10 @@ export const homePageType = defineType({
         defineField({name: 'text', title: 'Texto', type: 'text', rows: 3}),
         defineField({
           name: 'image',
-          title: 'Foto recortada',
+          title: 'Foto',
           type: 'image',
-          description: 'PNG sin fondo. Si queda vacía, sale la foto de siempre.',
+          description:
+            'Una foto normal (JPG) llena toda la mitad derecha. Un PNG sin fondo queda sobre el rojo. Si queda vacía, sale la foto del barista.',
           fields: [defineField({name: 'alt', title: 'Qué se ve en la foto', type: 'string'})],
         }),
       ],
