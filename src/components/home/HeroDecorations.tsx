@@ -41,12 +41,17 @@ const DRAWINGS: { image: ImageProps["src"]; className: string }[] = [
 export default function HeroDecorations() {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0">
-      {DRAWINGS.map(({ image, className }) => (
+      {DRAWINGS.map(({ image, className }, index) => (
         <Image
           key={className}
           src={image}
           alt=""
-          className={`absolute h-auto max-w-none brightness-80 ${className}`}
+          className={`sway absolute h-auto max-w-none brightness-80 ${className}`}
+          // Different paces and starting points, so they never move in step.
+          style={{
+            animationDuration: `${3 + (index % 3) * 0.7}s`,
+            animationDelay: `${index * -1.3}s`,
+          }}
         />
       ))}
     </div>
