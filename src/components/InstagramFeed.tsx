@@ -13,7 +13,7 @@ export const InstagramFeed = () => {
 
   return (
     <motion.section
-      className="py-20 bg-[#791216] relative overflow-hidden"
+      className="py-20 bg-dt-wine relative overflow-hidden"
       id="instagram"
       initial={{ opacity: 0, y: 50 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -27,21 +27,21 @@ export const InstagramFeed = () => {
             whileInView={{ scale: 1 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 200, delay: 0.2 }}
-            className="w-16 h-16 bg-[#b82324] rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
+            className="w-16 h-16 bg-dt-red rounded-full flex items-center justify-center mx-auto mb-6 shadow-lg"
           >
-            <Instagram className="text-[#f6e7d2]" size={32} />
+            <Instagram className="text-dt-cream" size={32} />
           </motion.div>
 
-          <h2 className="text-4xl font-bold mb-4 text-[#f6e7d2] font-titan">
+          <h2 className="text-4xl font-bold mb-4 text-dt-cream font-titan">
             {t.home.instagram.title}
           </h2>
-          <p className="text-lg text-[#f6e7d2]/80 font-gotham max-w-2xl mx-auto">
+          <p className="text-lg text-dt-cream/80 font-gotham max-w-2xl mx-auto">
             {t.home.instagram.subtitle}
           </p>
         </div>
 
         <motion.div
-          className="bg-[#f6e7d2] rounded-2xl p-4 md:p-8 shadow-2xl relative min-h-[400px] flex items-center justify-center -mx-4 sm:mx-0 overflow-hidden"
+          className="bg-dt-cream rounded-2xl p-4 md:p-8 shadow-2xl relative min-h-[400px] flex items-center justify-center -mx-4 sm:mx-0 overflow-hidden"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -60,17 +60,17 @@ export const InstagramFeed = () => {
               data-elfsight-app-lazy
             ></div>
           ) : (
-            <div className="text-center p-8 border-2 border-dashed border-[#791216]/20 rounded-xl w-full">
-              <p className="text-[#791216] font-gotham font-bold mb-4">
+            <div className="text-center p-8 border-2 border-dashed border-dt-wine/20 rounded-xl w-full">
+              <p className="text-dt-wine font-gotham font-bold mb-4">
                 Instagram Widget Placeholder
               </p>
-              <p className="text-[#791216]/70 text-sm mb-4">
+              <p className="text-dt-wine/70 text-sm mb-4">
                 Please sign up at Elfsight or similar service to get an
                 Instagram Feed widget ID.
               </p>
-              <p className="text-[#791216]/70 text-sm">
+              <p className="text-dt-wine/70 text-sm">
                 Once you have your ID, replace{" "}
-                <code className="bg-[#791216]/10 px-2 py-1 rounded">
+                <code className="bg-dt-wine/10 px-2 py-1 rounded">
                   YOUR_ELFSIGHT_WIDGET_ID_HERE
                 </code>{" "}
                 in <code>src/components/InstagramFeed.tsx</code>.

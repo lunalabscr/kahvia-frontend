@@ -1,4 +1,14 @@
-export type EquipmentCategory = "grinder" | "scale";
+import type { SanityImageSource } from "@sanity/image-url";
+import type { PortableTextBlock } from "@portabletext/react";
+
+export type EquipmentCategory =
+  | "grinder"
+  | "scale"
+  | "brewer"
+  | "kettle"
+  | "filter"
+  | "drinkware"
+  | "other";
 
 export interface EquipmentSpec {
   _key?: string;
@@ -12,15 +22,12 @@ export interface Equipment {
   name: string;
   slug: { current: string };
   category: EquipmentCategory;
+  summary?: string;
   brand?: string;
   price: number;
   inStock?: boolean;
-  image: any;
-  images?: Array<{
-    _key: string;
-    asset: any;
-    altText: string;
-  }>;
-  body?: any[];
+  image: SanityImageSource;
+  images?: SanityImageSource[];
+  body?: PortableTextBlock[];
   specs?: EquipmentSpec[];
 }

@@ -1,9 +1,11 @@
 import type { MetadataRoute } from "next";
 import { client } from "@/sanity/client";
 
+export const revalidate = 3600;
+
 const POSTS_QUERY = `*[_type == "post" && defined(slug.current)]{slug, language, publishedAt}`;
 const PRODUCTS_QUERY = `*[_type == "product" && defined(slug.current)]{slug, language}`;
-const EQUIPMENT_QUERY = `*[_type == "equipment" && defined(slug.current)]{slug, language}`;
+const EQUIPMENT_QUERY = `*[_type in ["equipment", "kit"] && defined(slug.current)]{_type, slug, language}`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = "https://www.cafedostazas.com";
@@ -64,13 +66,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // Fetch equipment
+  // Fetch accessories and kits; the path is the document type
   const equipment =
-    await client.fetch<{ slug: { current: string }; language: string }[]>(
-      EQUIPMENT_QUERY,
-    );
+    await client.fetch<
+      { _type: string; slug: { current: string }; language: string }[]
+    >(EQUIPMENT_QUERY);
   const equipmentRoutes = equipment.map((item) => ({
-    url: `${baseUrl}/${item.language}/equipment/${item.slug.current}`,
+    url: `${baseUrl}/${item.language}/${item._type}/${item.slug.current}`,
     lastModified: new Date(),
     changeFrequency: "weekly" as const,
     priority: 0.8,

@@ -11,7 +11,9 @@ export function proxy(request: NextRequest) {
   if (
     pathname.includes(".") ||
     pathname.startsWith("/_next") ||
-    pathname.startsWith("/api")
+    pathname.startsWith("/api") ||
+    pathname === "/studio" ||
+    pathname.startsWith("/studio/")
   ) {
     return NextResponse.next();
   }

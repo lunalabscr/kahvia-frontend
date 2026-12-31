@@ -1,42 +1,24 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import EquipmentView from "@/components/store/EquipmentView";
+import { translations, type Language } from "@/i18n/translations";
+import type { Equipment } from "@/interfaces/equipment";
+import { formatPrice } from "@/lib/format";
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
-import { translations, type Language } from "@/i18n/translations";
-import { formatPrice } from "@/lib/format";
-import EquipmentView from "@/components/EquipmentView";
-import { MARKET_PROJECTION, sortMarketItems } from "@/sanity/market";
-import type { Equipment } from "@/interfaces/equipment";
-import type { MarketItem } from "@/interfaces/market";
-import Link from "next/link";
-
-import type { Metadata } from "next";
+import { getRelatedItems } from "@/sanity/market";
+import { getSettings } from "@/sanity/settings";
 
 type Props = {
   params: Promise<{ lang: string; slug: string }>;
 };
 
-async function getEquipment(slug: string, lang: string): Promise<Equipment | null> {
-  const query = `*[_type == "equipment" && slug.current == $slug && language == $lang][0]`;
-  try {
-    return await client.fetch(query, { slug, lang });
-  } catch (error) {
-    console.error("Failed to fetch equipment:", error);
-    return null;
-  }
-}
-
-async function getRelatedEquipment(
-  id: string,
-  category: string,
+async function getEquipment(
+  slug: string,
   lang: string,
-): Promise<MarketItem[]> {
-  const query = `*[_type == "equipment" && language == $lang && category == $category && _id != $id][0...4]{${MARKET_PROJECTION}}`;
-  try {
-    const items = await client.fetch<MarketItem[]>(query, { id, category, lang });
-    return sortMarketItems(items ?? []);
-  } catch (error) {
-    console.error("Failed to fetch related equipment:", error);
-    return [];
-  }
+): Promise<Equipment | null> {
+  const query = `*[_type == "equipment" && slug.current == $slug && language == $lang][0]`;
+  return client.fetch<Equipment | null>(query, { slug, lang });
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -45,7 +27,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = translations[lang as "en" | "es"] || translations.en;
 
   if (!equipment) {
-    return { title: t.equipment.notFound };
+    return { title: t.notFound.title };
   }
 
   const language: Language = lang === "en" ? "en" : "es";
@@ -77,27 +59,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function EquipmentPage({ params }: Props) {
   const { lang, slug } = await params;
   const equipment = await getEquipment(slug, lang);
-  const t = translations[lang as "en" | "es"] || translations.en;
+  if (!equipment) notFound();
 
-  if (!equipment) {
-    return (
-      <div className="min-h-screen flex flex-col justify-center items-center font-gotham bg-[#f6e7d2] text-[#791216]">
-        {t.equipment.notFound}{" "}
-        <Link
-          href={`/${lang}/market`}
-          className="text-[#b82324] hover:text-[#791216] underline mt-4 font-bold"
-        >
-          {t.cart.returnShop}
-        </Link>
-      </div>
-    );
-  }
+  const [settings, relatedItems] = await Promise.all([
+    getSettings(lang === "en" ? "en" : "es"),
+    getRelatedItems(lang, equipment._id, equipment.category),
+  ]);
 
-  const relatedItems = await getRelatedEquipment(
-    equipment._id,
-    equipment.category,
-    lang,
+  return (
+    <EquipmentView
+      equipment={equipment}
+      settings={settings}
+      relatedItems={relatedItems}
+    />
   );
-
-  return <EquipmentView equipment={equipment} relatedItems={relatedItems} />;
 }

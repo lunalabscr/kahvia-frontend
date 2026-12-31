@@ -35,18 +35,18 @@ export default function SocialsPage() {
       name: t.socials.instagram,
       url: "https://www.instagram.com/dostazascafe/",
       icon: Instagram,
-      color: "bg-[#f6e7d2] text-pink-600 hover:bg-pink-50",
+      color: "bg-dt-cream text-pink-600 hover:bg-pink-50",
     },
     {
       name: t.socials.facebook,
       url: "https://www.facebook.com/profile.php?id=61588219114974",
       icon: Facebook,
-      color: "bg-[#f6e7d2] text-blue-600 hover:bg-blue-50",
+      color: "bg-dt-cream text-blue-600 hover:bg-blue-50",
     },
   ];
 
   return (
-    <div className="min-h-[calc(100vh-1rem)] flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8 relative">
+    <div className="bg-dt-wine min-h-screen flex flex-col items-center py-12 px-4 sm:px-6 lg:px-8 relative">
       {/* Back Button */}
       <motion.div 
         initial={{ opacity: 0, x: -20 }}
@@ -55,7 +55,7 @@ export default function SocialsPage() {
       >
         <Link 
           href={`/${language}/`}
-          className="flex items-center gap-2 text-[#f6e7d2] hover:text-white transition-colors bg-black/20 p-2 md:px-4 md:py-2 rounded-full backdrop-blur-sm shadow-md"
+          className="flex items-center gap-2 text-dt-cream hover:text-white transition-colors bg-black/20 p-2 md:px-4 md:py-2 rounded-full backdrop-blur-sm shadow-md"
         >
           <ArrowLeft size={20} />
           <span className="font-gotham text-sm hidden md:inline">{t.socials.backHome}</span>
@@ -81,9 +81,9 @@ export default function SocialsPage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 0.4 }}
-          className="text-[#f6e7d2]/90 mt-4 font-gotham text-center max-w-xs"
+          className="text-dt-cream/90 mt-4 font-gotham text-center max-w-xs"
         >
-          {t.home.hero.subtitle}
+          {t.socials.subtitle}
         </motion.p>
       </motion.div>
 

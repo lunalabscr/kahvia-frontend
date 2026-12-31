@@ -1,6 +1,7 @@
 import { client } from "@/sanity/client";
 import { translations } from "@/i18n/translations";
 import type { Metadata } from "next";
+import PageHeader from "@/components/ui/PageHeader";
 import LocationsList from "@/components/sanity/LocationsList";
 import type { PointOfSale } from "@/interfaces/pos";
 
@@ -42,16 +43,11 @@ export default async function LocationsPage({ params }: Props) {
   const t = translations[lang as "en" | "es"] || translations.en;
 
   return (
-    <div className="min-h-screen bg-[#f6e7d2] pt-32 pb-20 relative overflow-hidden font-gotham">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h1 className="text-4xl md:text-5xl font-bold mb-4 text-center text-[#b82324] font-titan">
-          {t.locations.title}
-        </h1>
-        <p className="text-center text-[#791216] max-w-2xl mx-auto mb-12">
-          {t.locations.subtitle}
-        </p>
+    <>
+      <PageHeader title={t.locations.title} subtitle={t.locations.subtitle} />
+      <div className="px-page pb-section pt-6">
         <LocationsList initialLocations={initialLocations} />
       </div>
-    </div>
+    </>
   );
 }

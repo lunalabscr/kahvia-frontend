@@ -1,23 +1,35 @@
+import type { SanityImageSource } from "@sanity/image-url";
 import type { EquipmentCategory } from "@/interfaces/equipment";
+import type { KitItem } from "@/interfaces/kit";
 
-/** Coffee bags and equipment share one catalog, keyed by these categories. */
-export type MarketCategory = "coffee" | EquipmentCategory;
+export type MarketCategory = "coffee" | "kit" | EquipmentCategory;
 
-/** Also drives the filter pill order and the grid sort order. */
-export const MARKET_CATEGORIES = ["coffee", "grinder", "scale"] as const;
+/** The store filters, in the order their products are listed. */
+export const MARKET_GROUPS = ["coffee", "kits", "accessories"] as const;
+export type MarketGroup = (typeof MARKET_GROUPS)[number];
+
+export function marketGroup(category: MarketCategory): MarketGroup {
+  if (category === "coffee") return "coffee";
+  return category === "kit" ? "kits" : "accessories";
+}
 
 /**
- * The normalized shape both `product` and `equipment` documents are projected
+ * The normalized shape `product`, `equipment` and `kit` documents are projected
  * into by the market GROQ query, so cards never branch on `_type` to read data.
  */
 export interface MarketItem {
   _id: string;
-  _type: "product" | "equipment";
+  _type: "product" | "equipment" | "kit";
   name: string;
   slug: { current: string };
-  image: any;
+  image?: SanityImageSource;
+  cutoutImage?: SanityImageSource;
   category: MarketCategory;
   price: number;
-  badge?: string;
+  detail?: string;
+  tastingNotes?: string[];
   inStock: boolean;
+  isSeasonal?: boolean;
+  /** Only for kits. */
+  items?: KitItem[];
 }

@@ -23,6 +23,7 @@ interface LanguageContextType {
 const SECTION_AFTER_SWITCH: Record<string, string> = {
   product: "market",
   equipment: "market",
+  kit: "market",
   market: "market",
   checkout: "checkout",
   post: "blog",
@@ -30,6 +31,7 @@ const SECTION_AFTER_SWITCH: Record<string, string> = {
   producer: "producers",
   producers: "producers",
   locations: "locations",
+  menu: "menu",
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(

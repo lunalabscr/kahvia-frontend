@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { smallPill } from "@/components/ui/pill";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -13,81 +13,57 @@ export default function LocationCard({ location }: LocationCardProps) {
   const { t } = useLanguage();
 
   return (
-    <div className="group bg-[#791216] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full">
+    <article className="rounded-panel flex h-full flex-col overflow-hidden bg-dt-cream">
       {location.imageUrl && (
-        <div className="h-48 overflow-hidden relative">
+        <div className="relative h-56">
           <Image
             src={location.imageUrl}
-            alt={location.name}
+            alt=""
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(min-width: 860px) 45vw, 100vw"
+            className="object-cover"
           />
         </div>
       )}
-      <div className="p-6 flex flex-col grow bg-[#b82324]">
-        <div className="flex justify-between items-start mb-2">
-          <span className="text-xs font-bold px-2 py-1 bg-[#f6e7d2] text-[#791216] rounded uppercase tracking-wider">
-            {t.locations.filters[location.type] || location.type}
-          </span>
-          {location.city && (
-            <span className="text-sm font-medium text-[#f6e7d2]/80">
-              {location.city}
-            </span>
-          )}
-        </div>
-
-        <h3 className="text-xl font-bold mb-3 font-gotham text-[#f6e7d2] group-hover:text-primary-700 transition-colors line-clamp-2">
+      <div className="flex grow flex-col items-start p-[clamp(22px,2.6vw,40px)]">
+        <p className="text-dt-wine">
+          {[t.locations.filters[location.type], location.city]
+            .filter(Boolean)
+            .join(", ")}
+        </p>
+        <h2 className="mt-1.5 text-[clamp(20px,1.8vw,27px)] leading-tight font-bold">
           {location.name}
-        </h3>
-
+        </h2>
         {location.description && (
-          <p className="text-[#f6e7d2]/90 text-sm mb-4 line-clamp-3">
-            {location.description}
+          <p className="mt-3 leading-normal">{location.description}</p>
+        )}
+        {location.address && (
+          <p className="mt-3 flex gap-2.5">
+            <MapPin size={20} aria-hidden className="shrink-0" />
+            {location.address}
           </p>
         )}
-
-        {location.address && (
-          <div className="flex items-start text-[#f6e7d2] text-sm mb-2">
-            <MapPin className="w-4 h-4 mr-2 shrink-0 mt-0.5" />
-            <span>{location.address}</span>
-          </div>
-        )}
-
         {location.phone && (
-          <div className="flex items-center text-[#f6e7d2] text-sm mb-2">
-            <Phone className="w-4 h-4 mr-2 shrink-0" />
-            <a href={`tel:${location.phone}`} className="hover:underline">
-              {location.phone}
+          <a href={`tel:${location.phone}`} className="text-link mt-1">
+            <Phone size={20} aria-hidden />
+            {location.phone}
+          </a>
+        )}
+        {location.website && (
+          <a href={location.website} className="text-link">
+            <Globe size={20} aria-hidden />
+            {t.locations.visitWebsite}
+          </a>
+        )}
+        {location.googleMapsUrl && (
+          <div className="mt-auto pt-5">
+            <a href={location.googleMapsUrl} className={smallPill("red")}>
+              {t.locations.getDirections}
+              <MapPin size={18} aria-hidden />
             </a>
           </div>
         )}
-
-        <div className="mt-auto pt-4 flex flex-col gap-3">
-          {location.website && (
-            <a
-              href={location.website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center text-[#f6e7d2] hover:text-white transition-colors text-sm font-medium"
-            >
-              <Globe className="w-4 h-4 mr-2" />
-              {t.locations.visitWebsite}
-            </a>
-          )}
-
-          {location.googleMapsUrl && (
-            <a
-              href={location.googleMapsUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center w-full py-2 px-4 rounded-lg bg-[#f6e7d2] text-[#791216] font-bold hover:bg-white transition-colors"
-            >
-              <MapPin className="w-4 h-4 mr-2" />
-              {t.locations.getDirections}
-            </a>
-          )}
-        </div>
       </div>
-    </div>
+    </article>
   );
 }

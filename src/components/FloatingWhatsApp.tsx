@@ -1,27 +1,28 @@
 "use client";
 
-import { WHATSAPP_NUMBER } from "@/lib/contact";
 import { useLanguage } from "@/context/LanguageContext";
+import { whatsappUrl } from "@/lib/whatsapp";
 import { usePathname } from "next/navigation";
 import { motion } from "framer-motion";
 
-export default function FloatingWhatsApp() {
-  const { t, language } = useLanguage();
-  const pathname = usePathname();
-  const isProductPage = pathname?.includes("/product/");
-  
-  if (pathname === '/socials' || pathname === `/${language}/socials` || pathname?.endsWith('/socials')) {
-    return null;
-  }
+/** These pages already have their own WhatsApp button. */
+const PAGES_WITH_WHATSAPP = [
+  "socials",
+  "checkout",
+  "product",
+  "equipment",
+  "kit",
+];
 
-  const phoneNumber = WHATSAPP_NUMBER;
-  const message = isProductPage ? t.product.whatsappProductMessage : t.contact.whatsappBaseMessage;
-  const encodedMessage = encodeURIComponent(message);
-  const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+export default function FloatingWhatsApp() {
+  const { t } = useLanguage();
+  const section = usePathname().split("/")[2] ?? "";
+
+  if (PAGES_WITH_WHATSAPP.includes(section)) return null;
 
   return (
     <motion.a
-      href={whatsappUrl}
+      href={whatsappUrl(t.contact.whatsappBaseMessage)}
       target="_blank"
       rel="noopener noreferrer"
       initial={{ scale: 0, opacity: 0 }}
@@ -29,8 +30,8 @@ export default function FloatingWhatsApp() {
       transition={{ type: "spring", stiffness: 260, damping: 20, delay: 1 }}
       whileHover={{ scale: 1.1 }}
       whileTap={{ scale: 0.9 }}
-      className="fixed bottom-24 right-6 md:bottom-8 md:right-8 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-xl hover:shadow-2xl transition-shadow duration-300"
-      aria-label="Contact us on WhatsApp"
+      className="fixed bottom-6 right-5 desk:bottom-8 desk:right-8 z-50 flex items-center justify-center w-14 h-14 md:w-16 md:h-16 bg-[#25D366] text-white rounded-full shadow-xl hover:shadow-2xl transition-shadow duration-300"
+      aria-label="WhatsApp"
     >
       <svg
         xmlns="http://www.w3.org/2000/svg"

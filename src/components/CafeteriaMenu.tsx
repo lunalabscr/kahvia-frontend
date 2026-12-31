@@ -87,7 +87,7 @@ function MenuCategorySection({
     <section
       id={category.id}
       aria-labelledby={headingId}
-      className={`scroll-mt-44 rounded-2xl p-6 shadow-lg shadow-dt-wine/20 ${categoryPanelStyles[category.id] ?? "bg-dt-red"}`}
+      className={`scroll-mt-24 rounded-2xl p-6 shadow-lg shadow-dt-wine/20 ${categoryPanelStyles[category.id] ?? "bg-dt-red"}`}
     >
       <div className="mb-4 flex items-center justify-between gap-4">
         <h2 id={headingId} className="font-titan text-2xl text-dt-cream">
@@ -125,7 +125,7 @@ function CategoryNav({
   return (
     <nav
       aria-label={text.categoriesLabel}
-      className="sticky top-24 z-30 -mx-4 mb-8 bg-dt-cream/95 px-4 py-3 backdrop-blur-md"
+      className="sticky top-0 z-30 -mx-4 mb-8 bg-white/95 px-4 py-3 backdrop-blur-md"
     >
       <ul className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center">
         {cafeteriaMenuCategories.map((category) => (

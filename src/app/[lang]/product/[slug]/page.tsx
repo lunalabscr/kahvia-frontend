@@ -1,35 +1,16 @@
-import { client } from "@/sanity/client";
-import { urlFor } from "@/sanity/image";
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import CoffeeView from "@/components/store/CoffeeView";
 import { translations, type Language } from "@/i18n/translations";
 import { formatPrice } from "@/lib/format";
-import ProductView from "@/components/ProductView";
-import Link from "next/link";
-
-import type { Metadata } from "next";
+import { urlFor } from "@/sanity/image";
+import { getRelatedItems } from "@/sanity/market";
+import { getProduct } from "@/sanity/product";
+import { getSettings } from "@/sanity/settings";
 
 type Props = {
   params: Promise<{ lang: string; slug: string }>;
 };
-
-async function getProduct(slug: string, lang: string) {
-  // Filter by language: prices live on per-language documents, so picking the
-  // wrong one renders the wrong currency's number.
-  const productQuery = `*[_type == "product" && slug.current == $slug && language == $lang][0]`;
-  return client.fetch(productQuery, { slug, lang });
-}
-
-async function getRelatedProducts(productId: string, lang: string) {
-  const relatedQuery = `*[_type == "product" && _id != $id && language == $lang][0...4]{
-    _id,
-    name,
-    price,
-    presentations,
-    variety,
-    image,
-    slug
-}`;
-  return client.fetch(relatedQuery, { id: productId, lang });
-}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -73,24 +54,19 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function ProductPage({ params }: Props) {
   const { lang, slug } = await params;
-  const product = await getProduct(slug, lang);
-  const t = translations[lang as "en" | "es"] || translations.en;
+  const coffee = await getProduct(slug, lang);
+  if (!coffee) notFound();
 
-  if (!product) {
-    return (
-      <div className="min-h-screen flex flex-col justify-center items-center font-gotham bg-[#f6e7d2] text-[#791216]">
-        {t.product.notFound}{" "}
-        <Link
-          href={`/${lang}/market`}
-          className="text-[#b82324] hover:text-primary-700 underline mt-4 font-bold"
-        >
-          {t.cart.returnShop}
-        </Link>
-      </div>
-    );
-  }
+  const [settings, relatedItems] = await Promise.all([
+    getSettings(lang === "en" ? "en" : "es"),
+    getRelatedItems(lang, coffee._id, "coffee"),
+  ]);
 
-  const relatedProducts = await getRelatedProducts(product._id, lang);
-
-  return <ProductView product={product} relatedProducts={relatedProducts} />;
+  return (
+    <CoffeeView
+      coffee={coffee}
+      settings={settings}
+      relatedItems={relatedItems}
+    />
+  );
 }

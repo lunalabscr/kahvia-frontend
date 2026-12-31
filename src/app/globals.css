@@ -4,26 +4,114 @@
 @theme {
   --font-titan: "Titan One", sans-serif;
   --font-gotham: "Gotham", sans-serif;
+  --font-brush: "Knewave", sans-serif;
 
-  --color-dt-red: #b82324;
-  --color-dt-wine: #791216;
-  --color-dt-cream: #f6e7d2;
+  --color-dt-red: #b92323;
+  --color-dt-wine: #7a1318;
+  --color-dt-cream: #fff5e1;
   --color-dt-brown: #331717;
-}
+  --color-dt-espresso: #410505;
+  --color-dt-blush: #f9d9c9;
+  --color-dt-stone: #f3efe9;
 
-:root {
-  --background: #f6e7d2;
-  --foreground: #791216;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #791216;
-    --foreground: #f6e7d2;
-  }
+  /* Where the phone layout (menu button, carousels) becomes the desktop one. */
+  --breakpoint-desk: 860px;
 }
 
 body {
-  color: var(--foreground);
-  background: var(--background);
+  color: var(--color-dt-espresso);
+  background: #ffffff;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+:where(a, button):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 3px;
+}
+
+button:not(:disabled) {
+  cursor: pointer;
+}
+
+@utility px-page {
+  padding-inline: clamp(20px, 4vw, 64px);
+}
+
+@utility pt-section {
+  padding-top: clamp(60px, 6.6vw, 104px);
+}
+
+@utility pb-section {
+  padding-bottom: clamp(60px, 6.6vw, 104px);
+}
+
+@utility m-frame {
+  margin: clamp(8px, 1vw, 16px);
+}
+
+@utility rounded-panel {
+  border-radius: clamp(28px, 3vw, 44px);
+}
+
+@utility text-section {
+  font-family: var(--font-titan);
+  font-size: clamp(33px, 3.75vw, 58px);
+  line-height: 1.04;
+}
+
+@utility text-page {
+  font-family: var(--font-titan);
+  font-size: clamp(min(50px, 12.4vw), 6.7vw, 109px);
+  line-height: 1.04;
+}
+
+/* A row on desktop, a swipeable carousel on phones. */
+@utility rail {
+  position: relative; /* keeps visually hidden text inside the scroll area */
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 20px;
+  scrollbar-width: none;
+  gap: 12px;
+  & > * {
+    scroll-snap-align: start;
+  }
+  @media (width >= 860px) {
+    overflow-x: visible;
+    gap: clamp(12px, 1.6vw, 24px);
+  }
+}
+
+@utility text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 700;
+  &:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 6px;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(9%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 0.9s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

@@ -74,7 +74,7 @@ export default function ProducerGallery({ images }: ProducerGalleryProps) {
           <button
             onClick={scrollPrev}
             disabled={!canScrollPrev}
-            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#791216]/80 text-[#ebdcc7] hover:bg-[#b82324] hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed z-10 backdrop-blur-sm"
+            className="absolute left-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-dt-wine/80 text-dt-cream hover:bg-dt-red hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed z-10 backdrop-blur-sm"
             aria-label="Previous slide"
           >
             <ChevronLeft size={20} />
@@ -82,7 +82,7 @@ export default function ProducerGallery({ images }: ProducerGalleryProps) {
           <button
             onClick={scrollNext}
             disabled={!canScrollNext}
-            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-[#791216]/80 text-[#ebdcc7] hover:bg-[#b82324] hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed z-10 backdrop-blur-sm"
+            className="absolute right-4 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-dt-wine/80 text-dt-cream hover:bg-dt-red hover:text-white transition-all disabled:opacity-30 disabled:cursor-not-allowed z-10 backdrop-blur-sm"
             aria-label="Next slide"
           >
             <ChevronRight size={20} />

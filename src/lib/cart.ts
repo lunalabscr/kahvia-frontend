@@ -1,8 +1,10 @@
 import type { CartItem, CartLineType, CartOption } from "@/context/CartContext";
 import type { Equipment } from "@/interfaces/equipment";
 import type { MarketCategory } from "@/interfaces/market";
+import type { Kit } from "@/interfaces/kit";
 import type { Product } from "@/interfaces/product";
 import type { Language, Translation } from "@/i18n/translations";
+import { formatWeight } from "@/lib/coffee";
 
 /**
  * Stable id for a cart line. Options are sorted by key so the id does not depend
@@ -24,28 +26,19 @@ export function buildLineId(
 /**
  * Option values are stored as translation keys and resolved at render time, so a
  * cart filled in one language still reads correctly after a language switch.
- * Falls back to the raw value for anything the dictionary doesn't cover (e.g. a
- * `340g` presentation added in Sanity).
+ * Falls back to the raw value for anything the dictionary doesn't cover.
  */
-export function formatOptionValue(
-  t: Translation,
-  key: string,
-  value: string,
-): string {
+function formatOptionValue(t: Translation, { key, value }: CartOption): string {
+  if (key === "amount") return formatWeight(value);
   const table = (
-    t.product.values as Record<string, Record<string, string> | undefined>
+    t.product.cartValues as Record<string, Record<string, string> | undefined>
   )[key];
   return table?.[value] ?? value;
 }
 
-export function formatOptions(
-  t: Translation,
-  options: CartOption[],
-  separator = ", ",
-): string {
-  return options
-    .map((option) => formatOptionValue(t, option.key, option.value))
-    .join(separator);
+/** "500 g, tueste medio, grano entero" */
+export function formatOptions(t: Translation, options: CartOption[]): string {
+  return options.map((option) => formatOptionValue(t, option)).join(", ");
 }
 
 export interface AddToCartInput {
@@ -71,7 +64,7 @@ export function coffeeLine(
     productId: product._id,
     name: product.name,
     slug: product.slug?.current ?? "",
-    image: product.image,
+    image: product.cutoutImage ?? product.image,
     category: "coffee",
     options: [
       { key: "amount", value: selection.amount },
@@ -83,20 +76,34 @@ export function coffeeLine(
   };
 }
 
+/** Accessories have no options, so a store card can add them directly. */
 export function equipmentLine(
-  equipment: Equipment,
-  quantity = 1,
+  equipment: Pick<Equipment, "_id" | "name" | "slug" | "image" | "price"> & {
+    category: MarketCategory;
+  },
 ): AddToCartInput {
   return {
     type: "equipment",
     productId: equipment._id,
     name: equipment.name,
-    slug: equipment.slug?.current ?? "",
+    slug: equipment.slug.current,
     image: equipment.image,
     category: equipment.category,
-    options: [],
     price: equipment.price,
-    quantity,
+  };
+}
+
+export function kitLine(kit: Kit, roast?: string): AddToCartInput {
+  const [firstItem] = kit.items;
+  return {
+    type: "kit",
+    productId: kit._id,
+    name: kit.name,
+    slug: kit.slug.current,
+    image: kit.image ?? firstItem?.image,
+    category: "kit",
+    options: roast ? [{ key: "roast", value: roast }] : [],
+    price: kit.price,
   };
 }
 

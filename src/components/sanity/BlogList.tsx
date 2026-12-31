@@ -78,16 +78,16 @@ export default function BlogList({ initialPosts, lang }: BlogListProps) {
       </div>
       {loading && (
         <div className="mt-12 flex justify-center">
-          <div className="w-10 h-10 border-4 border-[#b82324] border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-10 h-10 border-4 border-dt-red border-t-transparent rounded-full animate-spin"></div>
         </div>
       )}
       {!hasMore && posts.length > 0 && (
-        <div className="mt-12 text-center text-[#791216]/80 font-medium">
+        <div className="mt-12 text-center text-dt-wine/80 font-medium">
           {lang === "en" ? "No more posts to load." : "No hay más posts por cargar."}
         </div>
       )}
       {posts.length === 0 && (
-        <div className="text-center text-[#791216] font-medium py-12">
+        <div className="text-center text-dt-wine font-medium py-12">
           {lang === "en" ? "No posts found." : "No se encontraron posts."}
         </div>
       )}

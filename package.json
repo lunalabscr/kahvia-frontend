@@ -5,13 +5,14 @@
   "type": "module",
   "scripts": {
     "dev": "bun --bun next dev",
-    "build": "bun --bun next build",
+    "build": "next build",
     "start": "next start",
     "lint": "next lint"
   },
   "dependencies": {
     "@portabletext/react": "^6.0.2",
     "@sanity/client": "^7.14.1",
+    "@sanity/icons": "^3.7.4",
     "@sanity/image-url": "^2.0.3",
     "@types/react-router-dom": "^5.3.3",
     "@vercel/analytics": "^1.6.1",
@@ -24,7 +25,9 @@
     "next": "^16.1.6",
     "react": "^19",
     "react-dom": "^19",
+    "sanity": "5.31.2",
     "sharp": "^0.34.5",
+    "styled-components": "^6.1.18",
     "tailwindcss": "^4.1.11"
   },
   "devDependencies": {

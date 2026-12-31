@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import PageHeader from "@/components/ui/PageHeader";
 import CafeteriaMenu from "@/components/CafeteriaMenu";
 import { translations, type Language } from "@/i18n/translations";
 
@@ -29,16 +30,11 @@ export default async function MenuPage({ params }: Props) {
   const text = translations[language].cafeteriaMenu;
 
   return (
-    <div className="min-h-screen bg-dt-cream pt-32 pb-24 font-gotham">
-      <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-        <h1 className="mb-4 text-center font-titan text-4xl text-dt-red md:text-5xl">
-          {text.title}
-        </h1>
-        <p className="mx-auto mb-8 max-w-2xl text-center text-dt-wine">
-          {text.subtitle}
-        </p>
+    <>
+      <PageHeader title={text.title} subtitle={text.subtitle} />
+      <div className="mx-auto max-w-5xl px-4 pt-6 pb-24 sm:px-6 lg:px-8">
         <CafeteriaMenu language={language} text={text} />
       </div>
-    </div>
+    </>
   );
 }

@@ -1,0 +1,114 @@
+import Image from "next/image";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+import TastingNotes from "@/components/ui/TastingNotes";
+import { pill } from "@/components/ui/pill";
+import type { Language, Translation } from "@/i18n/translations";
+import type { Season } from "@/interfaces/home";
+import { formatWeight } from "@/lib/coffee";
+import { formatPrice } from "@/lib/format";
+import { heroLines, heroScale } from "@/lib/hero-title";
+import { whatsappUrl } from "@/lib/whatsapp";
+import { urlFor } from "@/sanity/image";
+
+interface SeasonalHeroProps {
+  season: Season;
+  language: Language;
+  t: Translation;
+}
+
+/** The line next to the button: the price, the date, or that it ran out. */
+function seasonNote({ season, language, t }: SeasonalHeroProps): string {
+  if (season.status === "soldOut") return t.season.soldOut.note;
+  if (season.status === "soon") {
+    if (!season.availableFrom) return "";
+    const date = new Intl.DateTimeFormat(language, {
+      day: "numeric",
+      month: "long",
+      timeZone: "UTC",
+    }).format(new Date(season.availableFrom));
+    return t.season.soon.date.replace("{date}", date);
+  }
+  const [presentation] = season.coffee.presentations ?? [];
+  return presentation
+    ? `${formatPrice(presentation.price, language)} · ${formatWeight(presentation.weight)}`
+    : "";
+}
+
+function seasonHref({ season, language, t }: SeasonalHeroProps): string {
+  const { coffee, status } = season;
+  if (status === "soon") {
+    return whatsappUrl(t.season.soon.message.replace("{name}", coffee.name));
+  }
+  return status === "available"
+    ? `/${language}/product/${coffee.slug.current}`
+    : `/${language}/market`;
+}
+
+export default function SeasonalHero(props: SeasonalHeroProps) {
+  const { season, t } = props;
+  const { coffee, status } = season;
+  const lines = heroLines(coffee.name);
+  const picture = coffee.cutoutImage ?? coffee.image;
+  const note = seasonNote(props);
+
+  return (
+    <div className="grid desk:min-h-[clamp(520px,45vw,760px)] desk:grid-cols-[minmax(0,1fr)_clamp(250px,27vw,440px)] desk:grid-rows-[1fr_auto_auto_1fr] desk:gap-x-[clamp(24px,3vw,56px)] desk:px-[clamp(20px,4vw,64px)]">
+      <div className="px-5 pt-1.5 desk:row-start-2 desk:p-0">
+        <p className="mb-3.5 text-[clamp(17px,1.5vw,21px)] font-bold">
+          {season.label || t.season[status].label}
+        </p>
+        <h1
+          className="font-brush text-[calc(20vw*var(--fit))] leading-[0.94] desk:text-[calc(clamp(84px,11.2vw,184px)*var(--fit))]"
+          style={{ "--fit": heroScale(lines) } as React.CSSProperties}
+        >
+          {lines.map((line) => (
+            <span key={line} className="block">
+              {line}
+            </span>
+          ))}
+        </h1>
+      </div>
+      {picture && (
+        <div
+          className={`rise relative mx-auto mt-[18px] h-[106vw] max-h-[560px] w-[56%] desk:col-start-2 desk:row-span-4 desk:row-start-1 desk:mt-0 desk:h-auto desk:max-h-none desk:w-full ${coffee.cutoutImage ? "" : "mb-6 desk:mb-0"}`}
+        >
+          <Image
+            src={urlFor(picture).width(1000).url()}
+            alt={coffee.name}
+            fill
+            priority
+            sizes="(min-width: 860px) 27vw, 56vw"
+            className={
+              coffee.cutoutImage
+                ? "object-contain object-bottom"
+                : "rounded-panel object-cover desk:py-10"
+            }
+          />
+        </div>
+      )}
+      <div className="bg-dt-blush px-5 pt-7 pb-8 text-dt-espresso desk:row-start-3 desk:bg-transparent desk:p-0 desk:pt-[clamp(30px,2.8vw,44px)] desk:text-dt-cream">
+        <p className="max-w-[27em] text-[clamp(18px,1.5vw,21px)] leading-normal">
+          {season.text || t.season[status].text}
+        </p>
+        <TastingNotes
+          notes={coffee.tastingNotes}
+          label={t.season.tastingNotes}
+          className="mt-[18px]"
+        />
+        <div className="mt-6 flex flex-col-reverse items-start gap-x-6 gap-y-4 desk:flex-row desk:items-center">
+          <Link
+            href={seasonHref(props)}
+            className={`${pill("red")} desk:bg-dt-cream desk:text-dt-espresso`}
+          >
+            {t.season[status].cta}
+            <ArrowRight size={19} aria-hidden />
+          </Link>
+          {note && (
+            <strong className="text-[clamp(21px,1.8vw,26px)]">{note}</strong>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

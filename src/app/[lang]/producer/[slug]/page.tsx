@@ -1,53 +1,39 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import type { PortableTextBlock } from "@portabletext/react";
+import Image from "next/image";
+import { ArrowLeft } from "lucide-react";
+import SiteHeader from "@/components/SiteHeader";
+import ProducerGallery from "@/components/sanity/ProducerGallery";
+import RichText from "@/components/ui/RichText";
+import { getTranslation, translations } from "@/i18n/translations";
+import type { ProducerSummary } from "@/interfaces/home";
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
-import { PortableText } from "@portabletext/react";
-import { translations } from "@/i18n/translations";
-import Image from "next/image";
-import Link from "next/link";
-import PostDecoration from "@/components/PostDecoration";
-import ProducerGallery from "@/components/sanity/ProducerGallery";
-import type { Metadata } from "next";
 
 type Props = {
   params: Promise<{ lang: string; slug: string }>;
 };
 
-async function getProducer(slug: string, lang: string) {
-  const PRODUCER_QUERY = `*[_type == "producer" && slug.current == $slug && language == $lang][0]`;
-
-  try {
-    const producer = await client.fetch(PRODUCER_QUERY, { slug, lang });
-    return producer;
-  } catch (error) {
-    console.error(`[getProducer] Error fetching producer with slug="${slug}":`, error);
-    return null;
-  }
+interface Producer extends ProducerSummary {
+  about?: PortableTextBlock[];
+  dosTazasRelationship?: PortableTextBlock[];
+  gallery?: React.ComponentProps<typeof ProducerGallery>["images"];
+  seo?: {
+    metaTitle?: string;
+    metaDescription?: string;
+    keywords?: string[] | string;
+  };
 }
 
-const ptComponents = {
-  types: {
-    image: ({ value }: any) => {
-      if (!value?.asset?._ref) {
-        return null;
-      }
-
-      return (
-        <figure className="my-8">
-          <img
-            src={urlFor(value).width(800).fit("max").auto("format").url()}
-            alt={value.alt || "Producer Content Image"}
-            className="w-full h-auto rounded-lg"
-          />
-          {value.caption && (
-            <figcaption className="text-center text-gray-500 mt-2 text-sm">
-              {value.caption}
-            </figcaption>
-          )}
-        </figure>
-      );
-    },
-  },
-};
+async function getProducer(
+  slug: string,
+  lang: string,
+): Promise<Producer | null> {
+  const query = `*[_type == "producer" && slug.current == $slug && language == $lang][0]`;
+  return client.fetch<Producer | null>(query, { slug, lang });
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, slug } = await params;
@@ -55,7 +41,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   if (!producer) {
     return {
-      title: "Producer Not Found",
+      title: getTranslation(lang).notFound.title,
     };
   }
 
@@ -72,7 +58,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     .join(", ");
 
   const metaTitle = producer.seo?.metaTitle || `${producer.name} | Dos Tazas`;
-  const metaDescription = producer.seo?.metaDescription || `Meet ${producer.name}, one of our dedicated producers in ${producer.location}.`;
+  const metaDescription = producer.seo?.metaDescription || t.producers.metaDescription.replace("{name}", producer.name);
 
   return {
     title: metaTitle,
@@ -116,82 +102,63 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ProducerPage({ params }: Props) {
   const { lang, slug } = await params;
   const producer = await getProducer(slug, lang);
-  const t = translations[lang as "en" | "es"] || translations.en;
+  if (!producer) notFound();
 
-  if (!producer) {
-    return (
-      <div className="max-w-prose mx-auto px-4 sm:px-6 lg:px-8 text-center pt-32 h-screen">
-        <h1 className="text-2xl font-bold mb-4">{t.producers.notFound}</h1>
-        <Link
-          href={`/${lang}/producers`}
-          className="text-primary-600 hover:text-primary-700 underline font-bold"
-        >
-          {t.producers.backHome}
-        </Link>
-      </div>
-    );
-  }
+  const t = getTranslation(lang);
+  const { name, location, mainImage, about, dosTazasRelationship, gallery } =
+    producer;
 
   return (
-    <div className="bg-[#ebdcc7] min-h-screen pt-32 pb-12 relative overflow-hidden">
-      <PostDecoration />
-
-      <article className="container mx-auto px-4 max-w-4xl relative z-10">
-        <header className="mb-12 text-center">
-          {producer.mainImage && (
-            <div className="rounded-xl overflow-hidden mb-8 shadow-lg relative aspect-video w-full max-w-3xl mx-auto">
+    <>
+      <SiteHeader>
+        <div className="grid desk:grid-cols-2">
+          <div className="px-page flex flex-col justify-center py-[clamp(20px,4vw,64px)]">
+            <h1 className="text-[clamp(34px,4.6vw,70px)] leading-[1.04] font-bold text-balance">
+              {name}
+            </h1>
+            {location && (
+              <p className="mt-4 text-[clamp(18px,1.7vw,24px)]">{location}</p>
+            )}
+          </div>
+          {mainImage && (
+            <div className="relative min-h-[clamp(300px,36vw,560px)]">
               <Image
-                src={urlFor(producer.mainImage).width(1200).height(675).url()}
-                alt={producer.name}
+                src={urlFor(mainImage).width(1400).url()}
+                alt={mainImage.alt || name}
                 fill
-                className="w-full h-auto object-cover"
                 priority
+                sizes="(min-width: 860px) 50vw, 100vw"
+                className="object-cover"
               />
             </div>
           )}
-          <span className="inline-block px-3 py-1 mb-4 rounded-full bg-[#b82324] text-[#f6e7d2] text-sm font-bold uppercase tracking-wider">
-            {producer.location}
-          </span>
-          <h1 className="text-5xl md:text-6xl font-titan font-bold mb-6 text-[#b82324]">
-            {producer.name}
-          </h1>
-        </header>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto items-start">
-          <div className="prose prose-lg prose-neutral prose-a:text-[#b82324] prose-headings:font-bold prose-headings:text-[#b82324] prose-p:text-[#791216] text-[#791216] prose-strong:text-[#791216] font-gotham wrap-break-word w-full">
-            {producer.about ? (
-              <PortableText value={producer.about} components={ptComponents} />
-            ) : null}
-          </div>
-          <div className="prose prose-lg prose-neutral prose-a:text-[#b82324] prose-headings:font-bold prose-headings:text-[#b82324] prose-p:text-[#791216] text-[#791216] prose-strong:text-[#791216] font-gotham bg-[#f6e7d2]/50 p-8 rounded-xl border border-[#b82324]/20 wrap-break-word w-full shadow-sm">
-            <h3 className="text-2xl font-titan mb-4 mt-0 text-[#b82324]">Dos Tazas & {producer.name}</h3>
-            {producer.dosTazasRelationship ? (
-              <PortableText value={producer.dosTazasRelationship} components={ptComponents} />
-            ) : (
-              <p>We are very proud to share a close relationship with {producer.name}.</p>
-            )}
-          </div>
         </div>
-
-        {/* Image Gallery */}
-        {producer.gallery && producer.gallery.length > 0 && (
-          <div className="mt-20 pt-12 border-t border-[#b82324]/20">
-             <h3 className="text-3xl font-titan font-bold text-center mb-8 text-[#b82324]">
-               Gallery
-             </h3>
-             <ProducerGallery images={producer.gallery} />
-          </div>
+      </SiteHeader>
+      <article className="px-page pb-section pt-5">
+        <Link href={`/${lang}/producers`} className="text-link text-[17px]">
+          <ArrowLeft size={19} aria-hidden />
+          {t.producers.seeAll}
+        </Link>
+        <div className="mt-7 grid items-start gap-[clamp(28px,4.4vw,72px)] desk:grid-cols-[1.3fr_1fr]">
+          {about && <RichText value={about} />}
+          {dosTazasRelationship && (
+            <div className="rounded-panel bg-dt-cream p-[clamp(24px,3vw,48px)]">
+              <h2 className="mb-4 text-[clamp(22px,2vw,28px)] leading-tight font-bold">
+                {t.producers.relationship.replace("{name}", name)}
+              </h2>
+              <RichText value={dosTazasRelationship} />
+            </div>
+          )}
+        </div>
+        {gallery && gallery.length > 0 && (
+          <section className="pt-section">
+            <h2 className="font-titan text-[clamp(28px,2.96vw,45px)] leading-[1.04]">
+              {t.producers.gallery}
+            </h2>
+            <ProducerGallery images={gallery} />
+          </section>
         )}
-
-        <div className="mt-16 text-center">
-            <Link
-              href={`/${lang}/producers`}
-              className="inline-flex items-center gap-2 bg-[#791216] text-[#f6e7d2] px-8 py-3 rounded-full hover:bg-[#b82324] hover:text-white transition-colors font-bold shadow-md"
-            >
-              {t.producers.backHome}
-            </Link>
-        </div>
       </article>
-    </div>
+    </>
   );
 }

@@ -1,3 +1,4 @@
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { urlFor } from "@/sanity/image";
@@ -14,53 +15,36 @@ export default function BlogCard({ post }: BlogCardProps) {
   return (
     <Link
       href={`/${language}/post/${post.slug.current}`}
-      className="group bg-[#791216] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full"
-      aria-label={`${t.home.blog.readMore}: ${post.title}`}
+      className="group block h-full"
     >
-      {post.image && (
-        <div className="h-48 overflow-hidden relative">
+      <span className="relative block aspect-[1.36] overflow-hidden rounded-[32px] bg-dt-stone">
+        {post.image && (
           <Image
-            src={urlFor(post.image).width(800).height(500).url()}
-            alt={post.title}
+            src={urlFor(post.image).width(900).height(660).url()}
+            alt=""
             fill
-            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            sizes="(min-width: 1024px) 32vw, (min-width: 768px) 50vw, 100vw"
+            className="object-cover transition-transform duration-600 motion-safe:group-hover:scale-[1.035]"
           />
-        </div>
-      )}
-      <div className="p-6 flex flex-col grow bg-[#b82324]">
-        <p className="text-sm text-[#f6e7d2] font-medium mb-2">
-          {new Date(post.publishedAt).toLocaleDateString(language, {
-            year: "numeric",
-            month: "long",
-            day: "numeric",
-          })}
-        </p>
-        <h3 className="text-xl font-bold mb-3 font-gotham text-[#f6e7d2] group-hover:text-primary-700 transition-colors line-clamp-2">
-          {post.title}
-        </h3>
-        {post.excerpt && (
-          <p className="text-[#f6e7d2]/90 text-sm mb-4 line-clamp-3">
-            {post.excerpt}
-          </p>
         )}
-        <span className="text-[#f6e7d2] font-medium mt-auto inline-flex items-center">
-          {t.home.blog.readMore}
-          <svg
-            className="w-4 h-4 ml-2 transition-transform group-hover:translate-x-1"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            aria-hidden="true"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17 8l4 4m0 0l-4 4m4-4H3"
-            />
-          </svg>
-        </span>
-      </div>
+      </span>
+      <span className="mt-4 block text-[15px] text-dt-wine">
+        {new Date(post.publishedAt).toLocaleDateString(language, {
+          year: "numeric",
+          month: "long",
+          day: "numeric",
+        })}
+      </span>
+      <h2 className="mt-1.5 text-[clamp(20px,1.7vw,25px)] leading-[1.28] font-bold">
+        {post.title}
+      </h2>
+      {post.excerpt && (
+        <p className="mt-2 line-clamp-3 leading-normal">{post.excerpt}</p>
+      )}
+      <span className="text-link mt-2 text-dt-red">
+        {t.home.blog.readMore}
+        <ArrowRight size={18} aria-hidden />
+      </span>
     </Link>
   );
 }

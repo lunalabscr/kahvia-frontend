@@ -2,6 +2,7 @@ import { client } from "@/sanity/client";
 import { translations } from "@/i18n/translations";
 
 import type { Metadata } from "next";
+import PageHeader from "@/components/ui/PageHeader";
 import BlogList from "@/components/sanity/BlogList";
 
 type Props = {
@@ -33,13 +34,11 @@ export default async function BlogPage({ params }: Props) {
   const t = translations[lang as "en" | "es"] || translations.en;
 
   return (
-    <div className="min-h-screen bg-[#f6e7d2] pt-32 pb-20 relative overflow-hidden font-gotham">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <h1 className="text-4xl md:text-5xl font-bold mb-12 text-center text-[#b82324] font-titan">
-          {t.home.blog.title}
-        </h1>
+    <>
+      <PageHeader title={t.nav.blog} subtitle={t.home.blog.subtitle} />
+      <div className="px-page pb-section pt-6">
         <BlogList initialPosts={initialPosts} lang={lang} />
       </div>
-    </div>
+    </>
   );
 }

@@ -3,7 +3,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { Check, X } from "lucide-react";
+import { X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 import type { Language } from "@/i18n/translations";
@@ -12,7 +12,7 @@ import { buildLineId, toGa4Item } from "@/lib/cart";
 import type { AddToCartInput } from "@/lib/cart";
 import { clearStoredCart, loadCart, saveCart } from "@/lib/cart-storage";
 
-export type CartLineType = "product" | "equipment";
+export type CartLineType = "product" | "equipment" | "kit";
 
 /** A selected option, stored as translation keys: `{ key: "roast", value: "medium" }`. */
 export interface CartOption {
@@ -28,7 +28,7 @@ export interface CartItem {
   slug: string;
   image: unknown;
   category: MarketCategory;
-  /** Empty for equipment, which has no variants. */
+  /** Empty for accessories, which have no variants. */
   options: CartOption[];
   price: number;
   quantity: number;
@@ -180,27 +180,24 @@ export function CartProvider({ children }: { children: ReactNode }) {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 50 }}
-            className="fixed bottom-20 left-4 right-4 md:bottom-6 md:left-auto md:right-6 z-100 bg-[#f6e7d2] border-2 border-[#b82324] text-[#791216] px-4 py-3 rounded-lg shadow-lg flex items-center gap-3 font-gotham"
-            role="alert"
-            aria-live="polite"
+            className="fixed inset-x-4 bottom-4 z-100 mx-auto flex w-fit max-w-[calc(100%-32px)] items-center gap-3 rounded-full bg-dt-espresso p-2 pl-6 font-gotham font-bold text-dt-cream"
+            role="status"
           >
-            <div className="bg-[#b82324] text-[#f6e7d2] rounded-full p-1 border border-[#f6e7d2]">
-              <Check size={16} strokeWidth={3} />
-            </div>
-            <span className="font-semibold text-sm grow">{toastMessage}</span>
+            <span className="min-w-0 leading-tight">{toastMessage}</span>
             <Link
               href={`/${language}/checkout`}
               onClick={() => setToastMessage(null)}
-              className="shrink-0 bg-[#b82324] hover:bg-[#791216] text-[#f6e7d2] text-sm font-bold px-4 py-2 rounded-full transition-colors"
+              className="inline-flex min-h-11 shrink-0 items-center rounded-full bg-dt-cream px-5 text-dt-espresso"
             >
               {t.cart.viewCart}
             </Link>
             <button
+              type="button"
               onClick={() => setToastMessage(null)}
-              className="text-[#791216]/60 hover:text-[#791216] transition-colors"
-              aria-label="Close notification"
+              className="flex size-11 shrink-0 items-center justify-center"
+              aria-label={t.cart.closeNotice}
             >
-              <X size={16} />
+              <X size={18} aria-hidden />
             </button>
           </motion.div>
         )}
