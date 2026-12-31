@@ -19,6 +19,7 @@ export const translations = {
       switchLanguageShort: "ES",
     },
     home: {
+      scrollDown: "See more below",
       instagram: {
         title: "Follow us on Instagram",
         subtitle:
@@ -296,6 +297,7 @@ export const translations = {
       switchLanguageShort: "EN",
     },
     home: {
+      scrollDown: "Ver más abajo",
       instagram: {
         title: "Seguinos en Instagram",
         subtitle:

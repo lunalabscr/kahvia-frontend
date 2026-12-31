@@ -26,9 +26,9 @@ export default function DefaultHero({
 
   return (
     <>
-      <div className="relative desk:flex desk:h-[clamp(400px,33vw,520px)] desk:items-center">
+      <div className="relative flex grow flex-col desk:min-h-[400px] desk:flex-row desk:items-center">
         <h1
-          className="px-page relative z-10 font-brush text-[calc(22vw*var(--fit))] leading-[0.94] desk:text-[calc(clamp(72px,8.4vw,132px)*var(--fit))]"
+          className="px-page relative z-10 font-brush text-[calc(min(22vw,10.5svh)*var(--fit))] leading-[0.94] desk:text-[calc(clamp(72px,8.4vw,132px)*var(--fit))]"
           style={{ "--fit": heroScale(lines) } as React.CSSProperties}
         >
           {lines.map((line) => (
@@ -37,7 +37,7 @@ export default function DefaultHero({
             </span>
           ))}
         </h1>
-        <div className="rise relative mt-2 ml-auto aspect-[849/900] w-[92%] desk:absolute desk:right-0 desk:bottom-0 desk:mt-0 desk:h-full desk:w-auto">
+        <div className="rise relative -mt-[7svh] min-h-[27svh] w-full grow desk:aspect-[849/900] desk:grow-0 desk:absolute desk:right-0 desk:bottom-0 desk:mt-0 desk:h-full desk:w-auto">
           <Image
             src={hero.image ? urlFor(hero.image).width(1200).url() : barista}
             alt={hero.image?.alt || t.home.hero.imageAlt}
@@ -48,16 +48,22 @@ export default function DefaultHero({
           />
         </div>
       </div>
-      <div className="px-page flex flex-col gap-x-8 gap-y-[26px] bg-dt-blush pt-[34px] pb-[38px] text-dt-espresso desk:flex-row desk:items-center desk:justify-between desk:py-6">
-        <p className="max-w-[30em] text-[clamp(19px,1.4vw,20px)] leading-normal">
+      <div className="px-page flex flex-col gap-x-8 gap-y-[18px] bg-dt-blush pt-6 pb-[68px] text-dt-espresso desk:flex-row desk:items-center desk:justify-between desk:pt-6 desk:pb-[72px]">
+        <p className="max-w-[30em] text-[clamp(18px,1.4vw,20px)] leading-normal">
           {hero.text || t.home.hero.text}
         </p>
-        <div className="flex shrink-0 flex-wrap gap-3">
-          <Link href={`/${language}/market`} className={pill("red")}>
+        <div className="flex shrink-0 flex-wrap gap-2 desk:gap-3">
+          <Link
+            href={`/${language}/market`}
+            className={`${pill("red")} max-desk:gap-2 max-desk:px-4 max-desk:text-[15px]`}
+          >
             {t.home.hero.buy}
             <ShoppingBag size={19} aria-hidden />
           </Link>
-          <a href={mapsUrl} className={pill("espresso")}>
+          <a
+            href={mapsUrl}
+            className={`${pill("espresso")} max-desk:gap-2 max-desk:px-4 max-desk:text-[15px]`}
+          >
             {t.home.hero.directions}
             <MapPin size={19} aria-hidden />
           </a>

@@ -65,6 +65,8 @@ interface SiteHeaderProps {
   children?: ReactNode;
   /** Color around the panel. */
   frameClassName?: string;
+  /** Makes the panel fill the screen. */
+  isFullScreen?: boolean;
 }
 
 /**
@@ -74,6 +76,7 @@ interface SiteHeaderProps {
 export default function SiteHeader({
   children,
   frameClassName = "",
+  isFullScreen = false,
 }: SiteHeaderProps) {
   const { t, language, setLanguage } = useLanguage();
   const [isOpen, setIsOpen] = useState(false);
@@ -101,13 +104,13 @@ export default function SiteHeader({
           className={`rounded-panel bg-dt-red text-dt-cream transition-shadow duration-200 ${isScrolled ? "shadow-lg shadow-dt-espresso/25" : ""}`}
         >
           <header
-            className={`px-page flex items-center justify-between gap-5 transition-[height] duration-200 ${isScrolled ? "h-[72px] desk:h-16" : "h-[100px] desk:h-[84px]"}`}
+            className={`px-page flex items-center justify-between gap-5 transition-[height] duration-200 ${isScrolled ? "h-20" : "h-[88px] desk:h-[100px]"}`}
           >
             <Link href={`/${language}`} aria-label={t.nav.home}>
               <Image
                 src={logo}
                 alt="Dos Tazas"
-                className={`w-auto transition-[height] duration-200 ${isScrolled ? "h-[50px] desk:h-[46px]" : "h-[68px] desk:h-[58px]"}`}
+                className={`w-auto transition-[height] duration-200 ${isScrolled ? "h-[60px]" : "h-[68px]"}`}
                 priority
               />
             </Link>
@@ -154,7 +157,9 @@ export default function SiteHeader({
         </div>
       </div>
       <div className={`p-frame ${frameClassName}`}>
-        <section className="rounded-panel overflow-hidden bg-dt-red pt-[100px] desk:pt-[84px] text-dt-cream">
+        <section
+          className={`rounded-panel relative overflow-hidden bg-dt-red pt-[88px] desk:pt-[100px] text-dt-cream ${isFullScreen ? "flex min-h-[calc(100svh-2*var(--frame))] flex-col" : ""}`}
+        >
           {children}
         </section>
       </div>

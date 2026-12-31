@@ -1,6 +1,9 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
 
+/* Phones whose screen is too short for the whole opening panel. */
+@custom-variant short-phone (@media (width < 860px) and (height < 740px));
+
 @theme {
   --font-titan: "Titan One", sans-serif;
   --font-gotham: "Gotham", sans-serif;
@@ -21,7 +24,7 @@
 /* The frame around the red panel, and the space the header takes while scrolling. */
 :root {
   --frame: clamp(8px, 1vw, 16px);
-  --header: calc(var(--frame) + 72px);
+  --header: calc(var(--frame) + 80px);
 }
 
 body {

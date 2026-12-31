@@ -6,6 +6,7 @@ import Business from "@/components/home/Business";
 import DefaultHero from "@/components/home/DefaultHero";
 import FeaturedCoffees from "@/components/home/FeaturedCoffees";
 import Producers from "@/components/home/Producers";
+import ScrollCue from "@/components/home/ScrollCue";
 import SeasonFacts from "@/components/home/SeasonFacts";
 import SeasonalHero from "@/components/home/SeasonalHero";
 import Visit from "@/components/home/Visit";
@@ -126,7 +127,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
-      <SiteHeader frameClassName="bg-dt-cream">
+      <SiteHeader frameClassName="bg-dt-cream" isFullScreen>
         {data.season ? (
           <SeasonalHero season={data.season} language={lang} t={t} />
         ) : (
@@ -137,7 +138,9 @@ export default async function Page({ params }: Props) {
             t={t}
           />
         )}
+        <ScrollCue label={t.home.scrollDown} />
       </SiteHeader>
+      <div id="content" />
       {data.season && <SeasonFacts coffee={data.season.coffee} t={t} />}
       {data.sections.map((section) => (
         <Section
