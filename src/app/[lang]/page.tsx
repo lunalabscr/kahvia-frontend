@@ -10,6 +10,7 @@ import ScrollCue from "@/components/home/ScrollCue";
 import SeasonFacts from "@/components/home/SeasonFacts";
 import SeasonalHero from "@/components/home/SeasonalHero";
 import Visit from "@/components/home/Visit";
+import JsonLd from "@/components/JsonLd";
 import SiteHeader from "@/components/SiteHeader";
 import ShippingInfo from "@/components/ui/ShippingInfo";
 import {
@@ -18,6 +19,7 @@ import {
   type Language,
 } from "@/i18n/translations";
 import type { HomeSection } from "@/interfaces/home";
+import { cafeSchema } from "@/lib/structured-data";
 import { getHome, pickInOrder, type HomeData } from "@/sanity/home";
 
 type Props = {
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/${lang}`,
       images: [
         {
-          url: "/og-logo.svg",
+          url: "/og.jpg",
           width: 1200,
           height: 630,
           alt: "Café Dos Tazas",
@@ -125,6 +127,7 @@ export default async function Page({ params }: Props) {
 
   return (
     <>
+      <JsonLd data={cafeSchema(lang)} />
       <SiteHeader frameClassName="bg-dt-cream" isFullScreen>
         {data.season ? (
           <SeasonalHero season={data.season} language={lang} t={t} />

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import EquipmentView from "@/components/store/EquipmentView";
 import { translations, type Language } from "@/i18n/translations";
 import type { Equipment } from "@/interfaces/equipment";
 import { formatPrice } from "@/lib/format";
+import { productSchema } from "@/lib/structured-data";
 import { client } from "@/sanity/client";
 import { urlFor } from "@/sanity/image";
 import { getRelatedItems } from "@/sanity/market";
@@ -51,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Café Dos Tazas",
       images: equipment.image
         ? [urlFor(equipment.image).width(1200).height(630).url()]
-        : ["/logo-seo.svg"],
+        : ["/og.jpg"],
     },
   };
 }
@@ -66,11 +68,24 @@ export default async function EquipmentPage({ params }: Props) {
     getRelatedItems(lang, equipment._id, equipment.category),
   ]);
 
+  const schema = productSchema({
+    name: equipment.name,
+    brand: equipment.brand,
+    path: `/${lang}/equipment/${slug}`,
+    image: equipment.image,
+    language: lang === "en" ? "en" : "es",
+    inStock: equipment.inStock ?? true,
+    offers: [{ price: equipment.price }],
+  });
+
   return (
-    <EquipmentView
-      equipment={equipment}
-      settings={settings}
-      relatedItems={relatedItems}
-    />
+    <>
+      {schema && <JsonLd data={schema} />}
+      <EquipmentView
+        equipment={equipment}
+        settings={settings}
+        relatedItems={relatedItems}
+      />
+    </>
   );
 }

@@ -31,7 +31,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       url: `/${lang}/market`,
       locale: lang,
       siteName: "Café Dos Tazas",
-      images: ["/logo-seo.svg"],
+      images: ["/og.jpg"],
     },
   };
 }

@@ -67,11 +67,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: metaDescription,
     keywords: combinedKeywords,
     alternates: {
+      // No `languages`: each language has its own slug, so the other one 404s.
       canonical: `/${lang}/producer/${slug}`,
-      languages: {
-        en: `/en/producer/${slug}`,
-        es: `/es/producer/${slug}`,
-      },
     },
     openGraph: {
       title: metaTitle,
@@ -91,7 +88,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
           ]
         : [
             {
-              url: "/logo-seo.svg",
+              url: "/og.jpg",
               width: 1200,
               height: 630,
               alt: "Café Dos Tazas",

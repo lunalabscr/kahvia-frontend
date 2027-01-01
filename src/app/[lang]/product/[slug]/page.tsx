@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import JsonLd from "@/components/JsonLd";
 import CoffeeView from "@/components/store/CoffeeView";
 import { translations, type Language } from "@/i18n/translations";
 import { formatPrice } from "@/lib/format";
+import { productSchema } from "@/lib/structured-data";
 import { urlFor } from "@/sanity/image";
 import { getRelatedItems } from "@/sanity/market";
 import { getProduct } from "@/sanity/product";
@@ -47,7 +49,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       siteName: "Café Dos Tazas",
       images: product.image
         ? [urlFor(product.image).width(1200).height(630).url()]
-        : ["/logo-seo.svg"],
+        : ["/og.jpg"],
     },
   };
 }
@@ -62,11 +64,25 @@ export default async function ProductPage({ params }: Props) {
     getRelatedItems(lang, coffee._id, "coffee"),
   ]);
 
+  const schema = productSchema({
+    name: coffee.name,
+    path: `/${lang}/product/${slug}`,
+    image: coffee.image ?? coffee.cutoutImage,
+    language: lang === "en" ? "en" : "es",
+    inStock: coffee.inStock ?? true,
+    offers: coffee.presentations?.length
+      ? coffee.presentations
+      : [{ price: coffee.price }],
+  });
+
   return (
-    <CoffeeView
-      coffee={coffee}
-      settings={settings}
-      relatedItems={relatedItems}
-    />
+    <>
+      {schema && <JsonLd data={schema} />}
+      <CoffeeView
+        coffee={coffee}
+        settings={settings}
+        relatedItems={relatedItems}
+      />
+    </>
   );
 }

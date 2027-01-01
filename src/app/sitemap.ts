@@ -5,6 +5,7 @@ export const revalidate = 3600;
 
 const POSTS_QUERY = `*[_type == "post" && defined(slug.current)]{slug, language, publishedAt}`;
 const PRODUCTS_QUERY = `*[_type == "product" && defined(slug.current)]{slug, language}`;
+const PRODUCERS_QUERY = `*[_type == "producer" && defined(slug.current)]{slug, language}`;
 const EQUIPMENT_QUERY = `*[_type in ["equipment", "kit"] && defined(slug.current)]{_type, slug, language}`;
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -66,6 +67,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
+  // Fetch producers
+  const producers =
+    await client.fetch<{ slug: { current: string }; language: string }[]>(
+      PRODUCERS_QUERY,
+    );
+  const producerRoutes = producers.map((producer) => ({
+    url: `${baseUrl}/${producer.language}/producer/${producer.slug.current}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly" as const,
+    priority: 0.6,
+  }));
+
   // Fetch accessories and kits; the path is the document type
   const equipment =
     await client.fetch<
@@ -83,6 +96,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     ...sectionRoutes,
     ...postRoutes,
     ...productRoutes,
+    ...producerRoutes,
     ...equipmentRoutes,
   ];
 }

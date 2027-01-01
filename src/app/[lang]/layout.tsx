@@ -66,7 +66,7 @@ export const metadata: Metadata = {
     siteName: "Café Dos Tazas",
     images: [
       {
-        url: "/og-logo.svg",
+        url: "/og.jpg",
         width: 1200,
         height: 630,
         alt: "Café Dos Tazas",

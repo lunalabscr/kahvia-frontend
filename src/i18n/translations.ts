@@ -26,9 +26,9 @@ export const translations = {
           "Stay updated with our latest roasts and coffee journeys.",
       },
       seo: {
-        title: "Café Dos Tazas - Coffee Project",
+        title: "Café Dos Tazas | Coffee shop and roaster in San Carlos, Costa Rica",
         description:
-          "Dos Tazas is a family project to dive deeper in the coffee realm.",
+          "Specialty coffee shop and roaster in Plaza Ficus, Florencia, San Carlos. Coffee roasted in-house, waffles and paninis, and shipping across Costa Rica.",
         keywords:
           "coffee, café, dos tazas, coffee project, specialty coffee, coffee culture, brewing methods, coffee recipes, costa rica coffee, coffee reviews, coffee blog",
       },
@@ -301,9 +301,9 @@ export const translations = {
           "Mantenete al día con nuestros últimos tuestes y viajes cafetaleros.",
       },
       seo: {
-        title: "Café Dos Tazas - Proyecto de Café",
+        title: "Café Dos Tazas | Cafetería y tostadora en San Carlos, Costa Rica",
         description:
-          "Dos Tazas es un proyecto familiar para profundizar en el mundo del café.",
+          "Cafetería de especialidad y tostadora en Plaza Ficus, Florencia de San Carlos. Café tostado en casa, waffles y paninis, y envíos a todo Costa Rica.",
         keywords:
           "café, dos tazas, proyecto de café, café de especialidad, cultura del café, métodos de preparación, recetas de café, café de costa rica, reseñas de café, blog de café",
       },
