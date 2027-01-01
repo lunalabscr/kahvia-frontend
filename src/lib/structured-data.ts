@@ -60,7 +60,7 @@ interface ProductSchemaInput {
   offers: { weight?: string; price?: number }[];
 }
 
-/** Null without a photo or a price, because Google rejects such products. */
+/** Null without a price, because Google rejects such products. */
 export function productSchema({
   name,
   brand = "Dos Tazas",
@@ -71,7 +71,7 @@ export function productSchema({
   offers,
 }: ProductSchemaInput) {
   const priced = offers.filter(({ price }) => price);
-  if (!image || priced.length === 0) return null;
+  if (priced.length === 0) return null;
 
   const url = `${SITE_URL}${path}`;
   return {
@@ -79,7 +79,7 @@ export function productSchema({
     "@type": "Product",
     name,
     url,
-    image: urlFor(image).width(1200).url(),
+    ...(image && { image: urlFor(image).width(1200).url() }),
     brand: { "@type": "Brand", name: brand },
     offers: priced.map(({ weight, price }) => ({
       "@type": "Offer",
